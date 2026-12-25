@@ -1,6 +1,6 @@
 # APEX Development Roadmap
 
-> **Status:** Phase 2 — Extended Intelligence Package (pre-release on `feat/extended-v1`; not yet merged or released). APEX follows an eight-phase plan (Phase 0 through Phase 7). No dates are fabricated; progression is gated by completion of each phase's exit criteria and empirical verification rather than arbitrary calendar targets.
+> **Status:** `APEX-Bench v1` offline evaluation infrastructure implemented on `feat/apex-bench-v1` (built ahead of Operator and Protocols; empirical runs not started). APEX follows an eight-phase plan (Phase 0 through Phase 7). No dates are fabricated; progression is gated by completion of each phase's exit criteria and empirical verification rather than arbitrary calendar targets.
 
 ## Overview
 
@@ -11,7 +11,7 @@
 | **Phase 2** | Extended ChatGPT Custom Instructions | `instructions/extended/`, `tests/` | Pre-release draft (`Extended v1`); pending `EX-AC-08` UI log | Phase 1 |
 | **Phase 3** | Operator-Specific Instruction Package | `instructions/operator/`, `tests/` | Planned | Phases 1–2 |
 | **Phase 4** | Ten Specialized Intelligence Protocols | `protocols/`, `tests/` | Planned | Phases 1–3 |
-| **Phase 5** | Evaluation & Benchmarking Framework | `evaluation/rubrics/`, `evaluation/datasets/`, `evaluation/baselines/` | Planned | Phases 0–4 |
+| **Phase 5** | Evaluation & Benchmarking Framework | `evaluation/rubrics/`, `evaluation/datasets/`, `evaluation/baselines/` | `APEX-Bench v1` foundation implemented early on `feat/apex-bench-v1`; empirical runs pending | Phases 0–2 *(Operator/protocol cases follow Phases 3–4)* |
 | **Phase 6** | Empirical Testing, Calibration & Refinement | `evaluation/reports/`, `instructions/`, `protocols/` | Planned | Phase 5 |
 | **Phase 7** | Release Readiness & Open-Source Packaging | `.github/workflows/`, release docs, tags | Planned | Phase 6 |
 
@@ -57,7 +57,7 @@
 - **Key Requirements:** `FR-004`, `FR-007`, `FR-012`, `NFR-002`, `NFR-004`, `REL-001`, `REL-006`, `SEC-001`, `SEC-002`, `SEC-006`, `TEST-003`.
 - **Exit Criteria:** Exactly 10 protocols exist, pass schema/link/security checks, introduce no contradictions with core invariants, and explicitly document manual vs. automatic invocation behavior.
 
-## Phase 5 — Evaluation & Benchmarking Framework *(Planned)*
+## Phase 5 — Evaluation & Benchmarking Framework *(Foundation Implemented Early: `APEX-Bench v1`)*
 
 **Goal:** Build the reproducible, unbiased evaluation scaffold required to test APEX empirically before making any performance claims.
 

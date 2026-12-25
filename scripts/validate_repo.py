@@ -21,6 +21,8 @@ from typing import Iterable
 from urllib.parse import unquote
 
 try:
+    from scripts.apex_bench.conditions import load_conditions
+    from scripts.apex_bench.schema import load_and_validate_dataset, load_and_validate_rubric
     from scripts.instruction_budget import COMPACT_CHAR_LIMIT, EXTENDED_CHAR_LIMIT
     from scripts.instruction_lint import (
         check_common_payload_bytes,
@@ -28,6 +30,8 @@ try:
         check_shared_invariants,
     )
 except ImportError:
+    from apex_bench.conditions import load_conditions
+    from apex_bench.schema import load_and_validate_dataset, load_and_validate_rubric
     from instruction_budget import COMPACT_CHAR_LIMIT, EXTENDED_CHAR_LIMIT
     from instruction_lint import (
         check_common_payload_bytes,
@@ -66,18 +70,40 @@ REQUIRED_FILES: tuple[str, ...] = (
     "docs/DESIGN_PRINCIPLES.md",
     "docs/LIMITATIONS.md",
     "docs/REQUIREMENTS.md",
+    "docs/APEX_BENCH.md",
     "instructions/compact/SPECIFICATION.md",
     "instructions/compact/README.md",
     "instructions/compact/apex-compact.txt",
     "instructions/extended/SPECIFICATION.md",
     "instructions/extended/README.md",
     "instructions/extended/apex-extended.txt",
+    "evaluation/datasets/apex-bench-v1.schema.json",
+    "evaluation/datasets/apex-bench-v1.metadata.json",
+    "evaluation/datasets/apex-bench-v1.jsonl",
+    "evaluation/rubrics/apex-bench-v1.json",
+    "evaluation/rubrics/RUBRIC.md",
+    "evaluation/baselines/conditions.json",
+    "evaluation/baselines/README.md",
+    "evaluation/reports/report-template.md",
     "scripts/validate_repo.py",
     "scripts/instruction_budget.py",
     "scripts/instruction_lint.py",
+    "scripts/apex_bench_cli.py",
+    "scripts/apex_bench/__init__.py",
+    "scripts/apex_bench/models.py",
+    "scripts/apex_bench/schema.py",
+    "scripts/apex_bench/conditions.py",
+    "scripts/apex_bench/deterministic.py",
+    "scripts/apex_bench/session.py",
+    "scripts/apex_bench/blinding.py",
+    "scripts/apex_bench/io_utils.py",
+    "scripts/apex_bench/stats.py",
+    "scripts/apex_bench/analysis.py",
+    "scripts/apex_bench/cli.py",
     "tests/test_instruction_budget.py",
     "tests/test_compact_instructions.py",
     "tests/test_extended_instructions.py",
+    "tests/test_apex_bench.py",
 )
 
 # Directories intentionally empty in Phase 0; reject placeholder files such as .gitkeep.
@@ -103,7 +129,7 @@ REQ_ROW_RE = re.compile(
     re.MULTILINE,
 )
 SUMMARY_ROW_RE = re.compile(
-    r"^\|\s*[^|]*`\b(FR|NFR|REL|SEC|TEST)-001`[^|]*\|\s*(\d+)\s*\|\s*(\d+)\b[^|]*\|\s*(\d+)\s*\|$",
+    r"^\|\s*[^|]*`\b(FR|NFR|REL|SEC|TEST)-001`[^|]*\|\s*(\d+)\s*\|\s*(\d+)\b[^|]*\|\s*(\d+)\b[^|]*\|\s*(\d+)\s*\|$",
     re.MULTILINE,
 )
 
@@ -327,16 +353,22 @@ def check_requirements(root: Path, texts: dict[Path, str], errors: list[str]) ->
             )
 
     summary_seen: set[str] = set()
-    for prefix, total_s, impl_s, planned_s in SUMMARY_ROW_RE.findall(content):
+    for prefix, total_s, impl_p0_s, impl_bench_s, planned_s in SUMMARY_ROW_RE.findall(content):
         summary_seen.add(prefix)
         actual_total = sum(status_by_prefix[prefix].values())
-        actual_impl = status_by_prefix[prefix].get("Implemented (Phase 0)", 0)
+        actual_impl_p0 = status_by_prefix[prefix].get("Implemented (Phase 0)", 0)
+        actual_impl_bench = status_by_prefix[prefix].get("Implemented (APEX-Bench v1)", 0)
         actual_planned = status_by_prefix[prefix].get("Planned", 0)
-        if (int(total_s), int(impl_s), int(planned_s)) != (actual_total, actual_impl, actual_planned):
+        if (int(total_s), int(impl_p0_s), int(impl_bench_s), int(planned_s)) != (
+            actual_total,
+            actual_impl_p0,
+            actual_impl_bench,
+            actual_planned,
+        ):
             errors.append(
                 f"[requirements] Summary mismatch for {prefix}: table says "
-                f"total={total_s}, impl={impl_s}, planned={planned_s}; "
-                f"actual is total={actual_total}, impl={actual_impl}, planned={actual_planned}"
+                f"total={total_s}, p0={impl_p0_s}, bench={impl_bench_s}, planned={planned_s}; "
+                f"actual is total={actual_total}, p0={actual_impl_p0}, bench={actual_impl_bench}, planned={actual_planned}"
             )
     if summary_seen != set(REQ_PREFIXES):
         missing = sorted(set(REQ_PREFIXES) - summary_seen)
@@ -455,6 +487,22 @@ def check_extended_package(root: Path, errors: list[str]) -> None:
             errors.append(f"[extended] Missing required semantic clause: {label}")
 
 
+def check_apex_bench(root: Path, errors: list[str]) -> int:
+    ds_path = root / "evaluation" / "datasets" / "apex-bench-v1.jsonl"
+    meta_path = root / "evaluation" / "datasets" / "apex-bench-v1.metadata.json"
+    rubric_path = root / "evaluation" / "rubrics" / "apex-bench-v1.json"
+    if not (ds_path.is_file() and meta_path.is_file() and rubric_path.is_file()):
+        return 0
+    try:
+        cases = load_and_validate_dataset(ds_path, meta_path)
+        load_and_validate_rubric(rubric_path)
+        load_conditions(root)
+        return len(cases)
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"[apex-bench] {exc}")
+        return 0
+
+
 def check_license(root: Path, texts: dict[Path, str], errors: list[str]) -> None:
     lic_path = root / "LICENSE"
     if lic_path not in texts:
@@ -476,6 +524,7 @@ def main() -> int:
     check_consistency(root, texts, errors)
     check_compact_package(root, errors)
     check_extended_package(root, errors)
+    bench_cases = check_apex_bench(root, errors)
     check_license(root, texts, errors)
 
     if errors:
@@ -492,6 +541,7 @@ def main() -> int:
     print(f"  Modules:         {len(INTELLIGENCE_MODULES)} verified across README.md, docs/ARCHITECTURE.md, compact & extended READMEs")
     print("  Compact pkg:     UTF-8/ASCII/LF/no-BOM, lint, invariants, and <=1500 budget verified")
     print("  Extended pkg:    UTF-8/ASCII/LF/no-BOM, lint, S0-S10, invariants, and <=5000 budget verified")
+    print(f"  APEX-Bench v1:   {bench_cases} cases, manifest SHA-256, rubric, and condition hashes verified")
     print("  License:         Apache 2.0 completeness markers verified")
     return 0
 

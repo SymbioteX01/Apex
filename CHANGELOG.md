@@ -36,8 +36,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `scripts/instruction_lint.py` — shared stdlib static lint and invariant-parity helpers.
   - `tests/test_extended_instructions.py` — packaging, budget, `S0`–`S10` order, semantic coverage, Compact↔Extended parity, contradiction checks, and negative fixtures.
 - Extended `scripts/validate_repo.py` with required Compact/Extended files, module consistency checks across Compact and Extended READMEs, and `check_extended_package` verification.
+- `APEX-Bench v1` offline evaluation and benchmarking infrastructure (on `feat/apex-bench-v1`, delivering Phase 5 evaluation foundations early without modifying Compact v1.1 or Extended v1):
+  - `evaluation/datasets/apex-bench-v1.schema.json`, `evaluation/datasets/apex-bench-v1.metadata.json`, and `evaluation/datasets/apex-bench-v1.jsonl` (`180` unique synthetic cases across `12` categories × `15`, `80` negative/edge/trap cases = `44.44%`, `122` deterministic checks, `SEC-005` provenance attestation).
+  - `evaluation/rubrics/apex-bench-v1.json` and `evaluation/rubrics/RUBRIC.md` (8 anchored 1–5 dimensions, `N/A` handling, separate critical-failure codes, dual-reviewer disagreement adjudication, and no single aggregate score).
+  - `evaluation/baselines/conditions.json` and `evaluation/baselines/README.md` (`baseline`, `compact`, `extended` condition specs with payload SHA-256 checks and comparability rules).
+  - `evaluation/reports/report-template.md` (standardized empirical report template with zero fabricated numbers).
+  - `scripts/apex_bench/` modular stdlib-only runner (`models.py`, `schema.py`, `conditions.py`, `deterministic.py`, `session.py`, `blinding.py`, `io_utils.py`, `stats.py`, `analysis.py`, `cli.py`) plus `scripts/apex_bench_cli.py`.
+  - `docs/APEX_BENCH.md` specification and offline CLI operating guide.
+  - `tests/test_apex_bench.py` comprehensive unit and end-to-end fixture tests covering schema, blinding leakage protection, deterministic checks, CSV round-trips, statistical calculations, incomplete/non-comparable reporting, and CLI workflow.
+  - Extended `scripts/validate_repo.py` with `APEX-Bench v1` required files, `Implemented (APEX-Bench v1)` summary verification, and `check_apex_bench()`.
 
 ### Notes
 
-- Operator instructions (`instructions/operator/`), the ten specialized protocols (`protocols/`), evaluation datasets/rubrics/baselines/reports (`evaluation/`), and CI workflows (`.github/workflows/`) remain planned for Phases 3–7.
-- Manual live-UI save/reload logs (`AC-07`, `EX-AC-08`) remain `PENDING`. No empirical performance superiority claims are made for either Compact v1.1 or Extended v1.
+- Operator instructions (`instructions/operator/`), the ten specialized protocols (`protocols/`), empirical benchmark runs/reports (`evaluation/reports/`), and CI workflows (`.github/workflows/`) remain planned.
+- Zero live model outputs or empirical benchmark results exist yet. Manual live-UI save/reload logs (`AC-07`, `EX-AC-08`) remain `PENDING`, and no performance superiority claims are made for either Compact v1.1 or Extended v1.
