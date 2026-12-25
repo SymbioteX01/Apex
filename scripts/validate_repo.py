@@ -51,7 +51,13 @@ REQUIRED_FILES: tuple[str, ...] = (
     "docs/DESIGN_PRINCIPLES.md",
     "docs/LIMITATIONS.md",
     "docs/REQUIREMENTS.md",
+    "instructions/compact/SPECIFICATION.md",
+    "instructions/compact/README.md",
+    "instructions/compact/apex-compact.txt",
     "scripts/validate_repo.py",
+    "scripts/instruction_budget.py",
+    "tests/test_instruction_budget.py",
+    "tests/test_compact_instructions.py",
 )
 
 # Directories intentionally empty in Phase 0; reject placeholder files such as .gitkeep.
@@ -331,7 +337,7 @@ def check_requirements(root: Path, texts: dict[Path, str], errors: list[str]) ->
 
 
 def check_consistency(root: Path, texts: dict[Path, str], errors: list[str]) -> None:
-    for doc_rel in ("README.md", "docs/ARCHITECTURE.md"):
+    for doc_rel in ("README.md", "docs/ARCHITECTURE.md", "instructions/compact/README.md"):
         doc_path = root / doc_rel
         if doc_path not in texts:
             continue
@@ -358,6 +364,31 @@ def check_consistency(root: Path, texts: dict[Path, str], errors: list[str]) -> 
         errors.append("[consistency] README.md must clearly mark installation status as not yet released")
 
 
+def check_compact_package(root: Path, texts: dict[Path, str], errors: list[str]) -> None:
+    compact_path = root / "instructions" / "compact" / "apex-compact.txt"
+    if not compact_path.is_file():
+        return
+    raw = compact_path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        errors.append("[compact] UTF-8 BOM detected in instructions/compact/apex-compact.txt")
+    if b"\r" in raw:
+        errors.append("[compact] CR/CRLF line ending detected in instructions/compact/apex-compact.txt")
+    text = texts.get(compact_path)
+    if text is None:
+        return
+    code_points = len(text)
+    utf16_units = len(text.encode("utf-16-le")) // 2
+    if code_points == 0 or len(text.strip()) == 0:
+        errors.append("[compact] instructions/compact/apex-compact.txt is empty")
+    if code_points > 1500 or utf16_units > 1500:
+        errors.append(
+            f"[compact] Budget exceeded: code_points={code_points}, utf16_units={utf16_units} (limit 1500)"
+        )
+    crlf_units = len(text.replace("\n", "\r\n").encode("utf-16-le")) // 2
+    if crlf_units > 1500:
+        errors.append(f"[compact] CRLF-expanded UTF-16 count exceeds 1500: {crlf_units}")
+
+
 def check_license(root: Path, texts: dict[Path, str], errors: list[str]) -> None:
     lic_path = root / "LICENSE"
     if lic_path not in texts:
@@ -377,6 +408,7 @@ def main() -> int:
     checked_links = check_markdown_links(root, texts, errors)
     req_count = check_requirements(root, texts, errors)
     check_consistency(root, texts, errors)
+    check_compact_package(root, texts, errors)
     check_license(root, texts, errors)
 
     if errors:
@@ -390,7 +422,8 @@ def main() -> int:
     print(f"  Files scanned:   {len(texts)}")
     print(f"  Relative links:  {checked_links} checked")
     print(f"  Requirements:    {req_count} unique IDs verified")
-    print(f"  Modules:         {len(INTELLIGENCE_MODULES)} verified across README.md and docs/ARCHITECTURE.md")
+    print(f"  Modules:         {len(INTELLIGENCE_MODULES)} verified across README.md, docs/ARCHITECTURE.md, and instructions/compact/README.md")
+    print("  Compact pkg:     UTF-8/LF/no-BOM and <=1500 dual-metric budget verified")
     print("  License:         Apache 2.0 completeness markers verified")
     return 0
 
