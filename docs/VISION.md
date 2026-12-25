@@ -1,6 +1,6 @@
 # APEX Vision
 
-> **Status:** Phase 0 — Foundation. This document defines product intent and boundaries. No instruction packages, specialized protocols, or evaluation benchmarks have been implemented or validated yet.
+> **Status:** Initial Phase 0 architecture baseline. Subsequent phases have added pre-release `Compact v1.1` (`instructions/compact/`) and `Extended v1` (`instructions/extended/`) instruction packages (live UI verification pending). Empirical performance superiority is not established, and Phase 3 (`instructions/operator/`) has not started.
 
 ## 1. The Problem APEX Addresses
 
@@ -42,7 +42,7 @@ APEX (**Adaptive Performance & Expert Intelligence**) is a universal adaptive in
 
 ## 4. Core Product Capabilities (Planned)
 
-APEX is scoped around five planned deliverables. As of Phase 0, **none** of these deliverables are implemented:
+APEX is scoped around five core deliverables (as of this branch, pre-release drafts exist for deliverables 1–2 with live UI verification pending; deliverables 3–5 remain planned):
 
 1. **Compact ChatGPT Custom Instructions package (`instructions/compact/`):** High-signal, low-character-count core instructions engineered for tight tier-dependent instruction budgets, preserving APEX's essential behavioral standards with minimal redundancy.
 2. **Extended ChatGPT Custom Instructions package (`instructions/extended/`):** Richer core instructions for larger instruction budgets (e.g., expanded Custom Instruction tiers or custom assistant/GPT configurations), adding clearer routing heuristics, verification patterns, and communication calibration.

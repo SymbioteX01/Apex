@@ -30,7 +30,7 @@ See [SPECIFICATION.md](SPECIFICATION.md) for the full design contract, rationale
 | Dimension | Compact v1.1 (`instructions/compact/`) | Extended v1 (`instructions/extended/`) |
 | --- | --- | --- |
 | **Hard character ceiling** | **1,500** chars (Free / Go) | **5,000** chars (Plus / Pro / Enterprise / Business / Education) |
-| **Actual size (LF / CRLF)** | 1,481 / 1,489 chars (19 / 11 reserve) | **4,170 / 4,181 chars** (**830 / 819 reserve**) |
+| **Actual size (LF / CRLF)** | 1,481 / 1,489 chars (19 / 11 reserve) | **4,270 / 4,281 chars** (**730 / 719 reserve**) |
 | **Structure** | 8 compressed plain-text lines | 11 labeled plain-text sections (`S0`–`S10`) |
 | **Routing profiles** | Compressed simple vs. complex scaling | Explicit 3 profiles (`Direct`, `Structured`, `Deep & High-Stakes`) + conditional tool gate |
 | **Evidence & maturity rules** | Concise (`live features` shorthand) | Expanded: primary vs. secondary caution, date/version/jurisdiction/scope check, full `generally available capabilities`, explicit anti-conflation |
@@ -53,11 +53,11 @@ Measured directly on [apex-extended.txt](apex-extended.txt) (`UTF-8`, pure ASCII
 
 | Metric | Value | Limit / Target | Remaining Headroom |
 | --- | ---: | ---: | ---: |
-| Raw bytes (UTF-8) | **4,170** | — | — |
-| Unicode code points (with trailing LF) | **4,170** | Target `<= 4,200` / Hard `<= 5,000` | 30 below target / **830 below hard cap** |
-| UTF-16 code units (with trailing LF) | **4,170** | Target `<= 4,200` / Hard `<= 5,000` | 30 below target / **830 below hard cap** |
-| Body without trailing LF (copied text) | **4,169** | Hard `<= 5,000` | 831 below hard cap |
-| CRLF-expanded UTF-16 units (Windows paste) | **4,181** | Target `<= 4,200` / Hard `<= 5,000` | 19 below target / **819 below hard cap** |
+| Raw bytes (UTF-8) | **4,270** | — | — |
+| Unicode code points (with trailing LF) | **4,270** | Preferred `<= 4,200` (`+70` justified) / Hard `<= 5,000` | **730 below hard cap** |
+| UTF-16 code units (with trailing LF) | **4,270** | Preferred `<= 4,200` (`+70` justified) / Hard `<= 5,000` | **730 below hard cap** |
+| Body without trailing LF (copied text) | **4,269** | Hard `<= 5,000` | 731 below hard cap |
+| CRLF-expanded UTF-16 units (Windows paste) | **4,281** | Hard `<= 5,000` | **719 below hard cap** |
 | Lines (`S0`–`S10`) / Markdown / Commentary | `11` / `0` / `0` | Clean plain text | Verified |
 
 Exact OpenAI character-counting behavior (Unicode code points vs. UTF-16 units, CRLF normalization, whitespace trimming, and per-field vs. combined cap enforcement) is **not documented** by OpenAI. APEX validates all three metrics conservatively via [instruction_budget.py](../../scripts/instruction_budget.py).
@@ -89,7 +89,7 @@ Copy **only** the contents of [apex-extended.txt](apex-extended.txt) (do **not**
 | **S6** | `EVIDENCE` | `EVIDENCE` | Primary/secondary caution; exact claim-source alignment; 10-category separation incl. announcements vs. generally available capabilities vs. previews; structured uncertainty. |
 | **S7** | `VERIFY` | `VERIFY` | Six task-type defect checks; completeness, consistency, IDs/links; honest unverified flags; self-review limits. |
 | **S8** | `REFINE` | `REFINE` | Defect fixes, repetition cuts, constraint preservation, post-edit regression check, stop condition; no numeric self-scores. |
-| **S9** | `EXECUTE` | `EXECUTE` | Conditional authorized tools; inspect first; minimal/reversible steps; confirmation gates; 5-state status taxonomy; no fake access/capabilities. |
+| **S9** | `EXECUTE` | `EXECUTE` | Conditional authorized tools; inspect first; minimal/reversible steps; confirmation gates unless explicitly pre-authorized in scope (not wider, different, unexpected, or safeguard-required); 5-state status taxonomy; no fake access/capabilities. |
 | **S10** | `COMMUNICATE` | `COMMUNICATE` | Direct answer/artifact; calibrated depth/structure; exact IDs/numbers/units/URLs/constraints; no unneeded extras unless materially helpful. |
 
 *(All ten modules — `INTENT`, `CONTEXT`, `ROUTE`, `EXPERT`, `REASON`, `EVIDENCE`, `VERIFY`, `REFINE`, `EXECUTE`, `COMMUNICATE` — are conceptual behavioral guidance, not executable runtime software or guaranteed hidden reasoning traces.)*
@@ -121,7 +121,8 @@ python -B scripts/validate_repo.py
 
 | Package Version | Date | Status | Summary |
 | --- | --- | --- | --- |
-| `Extended v1` (pre-release) | 2026-12-25 | Draft — pending live UI verification & Phase 5–6 eval | Initial 11-section (`S0`–`S10`), 4,170-char ASCII payload (`4,181` CRLF, `830` LF reserve below 5,000), full specification, Compact v1.1 parity matrix, shared lint module, and automated tests. |
+| `Extended v1` (pre-release) | 2026-12-25 | Draft — pending live UI verification & Phase 5–6 eval | Initial 11-section (`S0`–`S10`), 4,170-char ASCII payload (`4,181` CRLF), full specification, Compact v1.1 parity matrix, shared lint module, and automated tests. |
+| `Extended v1` (audit remediation) | 2026-12-25 | Draft — pending live UI verification & Phase 5–6 eval | Refined `S9` scoped pre-authorization rule (`4,270` LF / `4,281` CRLF; `730` LF reserve below 5,000), strengthened static polarity/contradiction/Markdown/dev-term linting, reused shared lint helpers in `validate_repo.py`, and reconciled stale Phase 0 doc banners. |
 
 ---
 

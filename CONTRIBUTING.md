@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to **APEX — Adaptive Performance & Expert Intelligence**.
 
-> **Current Phase:** Phase 0 — Foundation. Contribution workflows below govern both current documentation work and upcoming instruction, protocol, and evaluation phases. No CI automation exists yet in `.github/workflows/` (planned for Phase 7).
+> **Current State:** Phase 0 is completed. Pre-release `Compact v1.1` and `Extended v1` packages are implemented (live UI verification pending). Empirical performance superiority is not established, Phase 3 has not started, and no CI automation exists yet in `.github/workflows/` (planned for Phase 7).
 
 ## What Makes a Good Contribution
 
@@ -47,7 +47,7 @@ APEX prioritizes **engineering rigor, clarity, honesty, and empirical grounding*
 - Use valid relative Markdown links and avoid absolute local filesystem paths.
 - Do not claim unbuilt features already exist or cite unverified metrics.
 
-### Instruction Packages (`instructions/`) — Planned Phases 1–3
+### Instruction Packages (`instructions/`) — Phases 1–3 (Phases 1–2 Pre-release; Phase 3 Planned)
 
 - Must stay strictly within the verified target character budget declared for the package (`NFR-001`).
 - Must preserve the principle conflict-resolution order in [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md) (`DP-07` safety and instruction hierarchy first).

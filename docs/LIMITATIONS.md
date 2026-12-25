@@ -1,6 +1,6 @@
 # APEX Limitations
 
-> **Status:** Phase 0 — Foundation. Honest disclosure of technical, methodological, and platform limits is a core design commitment of APEX (`DP-05`, `DP-08`).
+> **Status:** Initial Phase 0 baseline, updated for pre-release package status. Honest disclosure of technical, methodological, and platform limits is a core design commitment of APEX (`DP-05`, `DP-08`).
 
 APEX is an **instruction-engineering framework**, not a new model, inference engine, verifier, or security sandbox. The limitations below apply structurally to every planned instruction package and protocol, regardless of phrasing quality.
 
@@ -54,7 +54,7 @@ Instruction compliance is not portable with 100% uniformity:
 
 Well-written architecture docs and plausible instructions do **not** constitute evidence of improvement:
 
-- As of **Phase 0**, APEX has **zero** completed benchmark datasets, baseline runs, or empirical evaluation reports. No performance gain, error-reduction percentage, or superiority claim is valid today.
+- Although pre-release `Compact v1.1` and `Extended v1` instruction packages now exist (pending live UI verification), APEX has **zero** completed controlled benchmark datasets, baseline runs, or empirical evaluation reports. Five informal manual comparisons of Compact v1 against baseline did not demonstrate a decisive overall advantage. No performance gain, error-reduction percentage, or superiority claim is valid today.
 - Even after Phase 5–6 evaluations run, small task suites, single-run sampling, narrow domain coverage, or evaluator bias can produce misleading gains or hide regressions (such as added latency, verbosity, unnecessary refusals, or over-cautious clarifying questions).
 - An instruction change that helps one task class (e.g., complex technical debugging) can degrade another (e.g., concise factual Q&A).
 - Only reproducible, paired comparisons against explicit baselines — including negative results, variance notes, and task-level regressions — count as empirical support (`REL-003`–`REL-005`, `TEST-004`–`TEST-006`).

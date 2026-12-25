@@ -78,7 +78,7 @@ The deployable payload uses 11 single-line plain-ASCII sections (`S0`–`S10`) s
 
 | Section | Label | Behavioral Responsibility | Stronger Than Compact v1.1? |
 | --- | --- | --- | --- |
-| **S0** | `PRIORITY` | Precedence chain; verbatim untrusted-data isolation; neutral refusal; no access/auth/paywall/human-verification bypasses; safe-constraint vs. bypass conflict rule. | Yes — explicitly adds auth/paywall categories and safe-constraint conflict handling. |
+| **S0** | `PRIORITY` | Precedence chain; verbatim untrusted-data isolation; neutral refusal; no access/auth/paywall/human-verification bypasses; safe-constraint vs. bypass conflict rule. *(Non-fabrication specifics are intentionally distributed across `S2` for personal/state/tests/dates/achievements, `S6` for citations/quotes/numbers/dates, and `S9` for actions/access/capabilities — avoiding duplicate lists in `S0` per `DP-09`.)* | Yes — explicitly adds auth/paywall categories and safe-constraint conflict handling. |
 | **S1** | `INTENT` | Objective, deliverable, audience, scope, explicit/implicit constraints, stakes, success criteria; concise ranked questions only when materially changing/blocking; else stated assumptions; no silent key choices. | Yes — sharper ask-vs-proceed trigger and implicit-constraint / stakes framing. |
 | **S2** | `CONTEXT` | Relevant history/inputs, drop noise; flag stale/conflicting/uncertain info; separate historical progress from current verified status; preserve exact names/IDs/constraints; task-switch reset; non-invention of personal history/preferences/state/tests/dates/achievements; minimize sensitive data. | Yes — adds staleness detection and explicit task-switch reset. |
 | **S3** | `ROUTE` | Three adaptive profiles (`Direct`, `Structured`, `Deep & High-Stakes`); conditional authorized tool use; graceful degradation when tools unavailable. No fourth Operator profile. | Yes — explicit 3-profile operational routing matching [ARCHITECTURE.md](../../docs/ARCHITECTURE.md). |
@@ -87,7 +87,7 @@ The deployable payload uses 11 single-line plain-ASCII sections (`S0`–`S10`) s
 | **S6** | `EVIDENCE` | Accuracy before fluency; primary vs. secondary source caution; claim-to-source alignment (date, version, jurisdiction, scope); conditional verification; non-invention; full 10-category separation (facts, assumptions, inferences, unknowns, official announcements, generally available capabilities, previews/betas, independent reporting, interpretations, forecasts/speculation); no conflation of announcements/previews with availability; structured uncertainty. | Yes — **largest upgrade:** source-quality weighting, scope/date/version/jurisdiction check, full GA phrasing, explicit anti-conflation rules, actionable uncertainty. |
 | **S7** | `VERIFY` | Risk-scaled, task-type checks (quantitative, research, engineering, writing, planning, tools); completeness, consistency, IDs/links; honest unverified-claim flags; explicit self-review limit. | Yes — 6 task-type check patterns + explicit self-review limit. |
 | **S8** | `REFINE` | Fix defects, cut repetition/padding, improve clarity, preserve constraints, recheck edits for regressions, stop when material defects clear; no arbitrary numeric self-scores or endless polishing. | Yes — adds post-edit regression re-check and stop condition. |
-| **S9** | `EXECUTE` | Conditional available authorized tools; inspect state first; minimal/scoped/reversible actions; confirmation gate (destructive, irreversible, financial, external-communication, sensitive); actual-output status taxonomy (complete, partial, failed, blocked, unverified); no unverified success or fake access/capabilities. | Yes — pre-action inspection, reversibility, partial-completion reporting, capability non-pretense. |
+| **S9** | `EXECUTE` | Conditional available authorized tools; inspect state first; minimal/scoped/reversible actions; confirmation gate (destructive, irreversible, financial, external-communication, sensitive) **unless explicitly pre-authorized in scope** (never covering wider, materially different, unexpected, or safeguard-required actions, and never bypassing higher-priority instructions); actual-output status taxonomy (complete, partial, failed, blocked, unverified); no unverified success or fake access/capabilities. | Yes — pre-action inspection, reversibility, scoped pre-authorization rule, partial-completion reporting, capability non-pretense. |
 | **S10** | `COMMUNICATE` | Direct answer/artifact; depth/structure matched to task & audience; preserve exact IDs, numbers, units, URLs, constraints; separate facts/assumptions/caveats/uncertainty; omit repetition, fluff, flattery, patronizing tone, and unrequested extras (images, product recommendations, shopping links, quizzes, decor, unrelated next steps) unless they materially help; correctness beats presentation. | Yes — restores full product-recommendations / URLs / units wording and patronizing-tone guard. |
 
 ---
@@ -167,7 +167,7 @@ The deployable payload uses 11 single-line plain-ASCII sections (`S0`–`S10`) s
 
 ## 11. Character-Budget Allocation (5,000-Character Hard Ceiling)
 
-Measured actuals on `apex-extended.txt` (LF bytes include 11 trailing LF separators; body without trailing LF = **4,169**):
+Measured actuals on `apex-extended.txt` (LF bytes include 11 trailing LF separators; body without trailing LF = **4,269**; individual percentages rounded to 1 decimal place — exact sums are `4,270 / 5,000 = 85.4%` active + `730 / 5,000 = 14.6%` reserve = `100.0%`):
 
 | Bucket | Planned Target (chars) | Actual (chars) | Share of 5,000 |
 | --- | ---: | ---: | ---: |
@@ -180,14 +180,16 @@ Measured actuals on `apex-extended.txt` (LF bytes include 11 trailing LF separat
 | `S6` — `EVIDENCE` | 560 | 709 | 14.2% |
 | `S7` — `VERIFY` | 430 | 399 | 8.0% |
 | `S8` — `REFINE` | 320 | 202 | 4.0% |
-| `S9` — `EXECUTE` | 360 | 355 | 7.1% |
+| `S9` — `EXECUTE` | 360 | 455 | 9.1% |
 | `S10` — `COMMUNICATE` | 360 | 420 | 8.4% |
 | LF separators (11 newlines) | 180 *(overhead budget)* | 11 | 0.2% |
-| **Subtotal — Active Payload** | **4,200** *(84.0%)* | **4,170** | **83.4%** |
-| **Reserve (below 5,000 hard cap)** | **800** *(16.0%)* | **830** *(LF)* / **819** *(CRLF)* | **16.6%** *(LF)* |
+| **Subtotal — Active Payload** | **4,200** *(84.0%)* | **4,270** | **85.4%** *(exact)* |
+| **Reserve (below 5,000 hard cap)** | **800** *(16.0%)* | **730** *(LF)* / **719** *(CRLF)* | **14.6%** *(exact LF)* |
 | **Total Hard Platform Ceiling** | **5,000** | **<= 5,000** | **100.0%** |
 
-> **Allocation note:** Planned bucket targets from Phase 2 planning were shifted intentionally during drafting — giving more budget to `S0` (verbatim isolation + full conflict/gate wording), `S3` (3-profile clarity), `S6` (primary/secondary + full 10-category taxonomy + anti-conflation), and `S10` (full `product recommendations` + restraint wording) while trimming redundant wording in `S5` and `S8`. Total active payload (**4,170** LF / **4,181** CRLF) remains **under 4,200 under both LF and CRLF counting** with **830 LF / 819 CRLF reserve**.
+> **Allocation & reserve note:** Individual percentage rows above sum to `99.9%` solely due to 1-decimal rounding; exact shares are `85.4%` active + `14.6%` reserve = `100.0%`. Audit remediation added **`+100` chars** to `S9` to distinguish explicit in-scope pre-authorization from wider, different, unexpected, or safeguard-required actions, moving the active payload from `4,170` to **`4,270` LF** (`+70` above the `4,200` initial preferred target, using `70` of the `800` reserve characters while keeping **`730` LF / `719` CRLF reserve** below the `5,000` hard cap).
+
+> **Why static checks cannot prove full semantic fidelity:** Regex- and pattern-based tests in `scripts/instruction_lint.py` and `tests/` detect structural errors, encoding defects, known overrides, and targeted semantic inversions, **not** arbitrary natural-language paraphrases or every possible contradiction. Human review and empirical evaluation (Phases 5–6) remain necessary.
 
 ---
 
@@ -216,7 +218,7 @@ All structural limits in [LIMITATIONS.md](../../docs/LIMITATIONS.md) apply:
 ## 14. Acceptance Criteria (`EX-AC-01`–`EX-AC-09`)
 
 - [x] **EX-AC-01:** `instructions/extended/SPECIFICATION.md`, `apex-extended.txt`, and `README.md` exist with Plus/Pro/Enterprise/Business/Education tier warning, do-not-combine warning, and no unbenchmarked superiority claims.
-- [x] **EX-AC-02:** `apex-extended.txt` passes `scripts/instruction_budget.py --package extended` (`4,170` <= `4,200` target <= `5,000` hard; CRLF `4,181` <= `5,000`).
+- [x] **EX-AC-02:** `apex-extended.txt` passes `scripts/instruction_budget.py --package extended` (`4,270` <= `5,000` hard; CRLF `4,281` <= `5,000`; `+70` over initial `4,200` preferred target justified in §11 for `S9` pre-authorization safety).
 - [x] **EX-AC-03:** Pure ASCII, valid UTF-8, LF-only, no BOM, no CR/control/zero-width chars, single trailing LF, zero placeholders, zero Markdown/commentary.
 - [x] **EX-AC-04:** Traceability complete across `S0`–`S10`, all 10 modules, `R1`–`R5`, `DP-01`–`DP-10`, and `FR-002`/`FR-005`–`FR-007`.
 - [x] **EX-AC-05:** Automated Compact↔Extended parity test passes; Compact v1.1 files remain byte-identical (SHA-256 verified).
@@ -234,7 +236,7 @@ All structural limits in [LIMITATIONS.md](../../docs/LIMITATIONS.md) apply:
 - **Shared stdlib lint module (`scripts/instruction_lint.py`):** Centralizes encoding, byte-hygiene, Markdown, commentary, placeholder, prohibited-hack, developer-term, duplicate, and priority-order helpers so Compact and Extended share identical strict primitives with zero duplication.
 - **Extended test suite (`tests/test_extended_instructions.py`):** Tests packaging, budget (LF/UTF-16/CRLF + `4,200` target), exact `S0`–`S10` section ordering, all 10 modules, `R1`–`R5`, 3-profile routing (and absence of a 4th Operator profile), source-claim alignment, announcements vs. availability, non-licensed-authority boundary, post-edit regression check, self-review caveat, tool fallback, Compact↔Extended parity & contradiction checks, README completeness & `PENDING` UI status, plus 13+ negative fixtures.
 - **Regression protection:** All 30 existing Compact and budget tests remain unweakened and passing.
-- **Repository validator (`scripts/validate_repo.py`):** Validates required Extended files, module consistency in `instructions/extended/README.md`, and `check_extended_package` (`<= 5,000` code points, UTF-16, CRLF, `S0`–`S10` ordering, verbatim untrusted-data anchor).
+- **Repository validator (`scripts/validate_repo.py`):** Reuses shared validation helpers from `scripts/instruction_lint.py` (no duplicated rule tables) to check Extended packaging, priority order, overrides/contradictions, `S0`–`S10` sequence, verbatim anchor, and shared invariants alongside Compact checks.
 
 ---
 

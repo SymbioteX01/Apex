@@ -1,14 +1,14 @@
 # Security Policy
 
-> **Status:** Phase 0 — Foundation. APEX does not yet ship deployable instruction packages or runtime services. This policy establishes disclosure norms ahead of public release.
+> **Status:** Pre-release (`Compact v1.1` and `Extended v1` drafts implemented; live UI verification pending; no formal release yet). Phase 0 is complete, empirical performance superiority is not established, and Phase 3 has not started. This policy establishes disclosure norms ahead of public release.
 
 ## Supported Versions
 
-No version of APEX has been released yet. Security and safety reports are accepted against the current development branch (`main` / pre-release foundation).
+No version of APEX has been released yet. Security and safety reports are accepted against the current development branch (`feat/extended-v1` / `main` pre-release).
 
 | Version | Supported | Notes |
 | --- | --- | --- |
-| Unreleased (Phase 0 foundation) | Yes | Active development; no deployable instructions shipped yet. |
+| Unreleased (pre-release drafts: `Compact v1.1`, `Extended v1`) | Yes | Active development; live UI verification pending; no formal release yet. |
 | Released versions (`v0.1.0+`) | Planned | Support policy will be updated upon first release. |
 
 ## Scope: What Counts as a Security or Safety Issue in APEX

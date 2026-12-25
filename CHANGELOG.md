@@ -31,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `tests/test_compact_instructions.py` (static lint checks, `R1`–`R5` clauses, and negative fixtures).
 - Phase 2 Extended Intelligence Package (pre-release on `feat/extended-v1`):
   - `instructions/extended/SPECIFICATION.md` — full specification, `S0`–`S10` definitions, Compact v1.1 parity matrix, budget allocation, exclusions, and `EX-AC-01`–`EX-AC-09`.
-  - `instructions/extended/apex-extended.txt` — 11-section (`S0`–`S10`), 4,170-char pure-ASCII payload (`4,181` CRLF; `830` LF reserve below 5,000) for Plus/Pro/Enterprise/Business/Education tiers.
+  - `instructions/extended/apex-extended.txt` — 11-section (`S0`–`S10`), 4,270-char pure-ASCII payload (`4,281` CRLF; `730` LF reserve below 5,000; includes `S9` scoped pre-authorization rule) for Plus/Pro/Enterprise/Business/Education tiers.
   - `instructions/extended/README.md` — eligibility warning, Compact vs. Extended guide, do-not-combine notice, exact measurements, traceability, limitations, and `PENDING` manual UI record (`EX-AC-08`).
   - `scripts/instruction_lint.py` — shared stdlib static lint and invariant-parity helpers.
   - `tests/test_extended_instructions.py` — packaging, budget, `S0`–`S10` order, semantic coverage, Compact↔Extended parity, contradiction checks, and negative fixtures.

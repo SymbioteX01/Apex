@@ -20,7 +20,7 @@ See [docs/VISION.md](docs/VISION.md) for product objectives, intended users, and
 Core deliverables are tracked across Phases 1–6 (no empirical performance superiority is claimed yet):
 
 1. **Compact ChatGPT Custom Instructions package** (`instructions/compact/`) — Pre-release `Compact v1.1` (1,481 chars, Free/Go 1,500-char tier; pending `AC-07` UI log).
-2. **Extended ChatGPT Custom Instructions package** (`instructions/extended/`) — Pre-release `Extended v1` (4,170 chars, Plus/Pro/Enterprise/Business/Education 5,000-char tier; pending `EX-AC-08` UI log).
+2. **Extended ChatGPT Custom Instructions package** (`instructions/extended/`) — Pre-release `Extended v1` (4,270 chars, Plus/Pro/Enterprise/Business/Education 5,000-char tier; pending `EX-AC-08` UI log).
 3. **Operator-specific instruction package** (`instructions/operator/`) — Agentic execution instructions emphasizing state tracking, minimal actions, post-action verification, irreversible-action confirmation, and prompt-injection resistance. *(Planned: Phase 3)*
 4. **Ten specialized intelligence protocols** (`protocols/`) — On-demand domain/workflow protocols that extend core invariants without bloating always-on instructions. *(Planned: Phase 4)*
 5. **Reproducible evaluation and benchmarking system** (`evaluation/`) — Task-specific rubrics, versioned datasets, baseline comparisons, and honest empirical reports. *(Planned: Phases 5–6)*
@@ -91,7 +91,7 @@ APEX/
 | Foundation docs & governance | Implemented (Phase 0) | Vision, architecture, design principles, requirements, limitations, roadmap, license, and governance files exist. |
 | Repository validator & lint tooling | Implemented (Phases 0–2) | `scripts/validate_repo.py`, `scripts/instruction_budget.py`, and `scripts/instruction_lint.py` (Python stdlib only). |
 | Compact v1.1 package | Pre-release draft | `instructions/compact/apex-compact.txt` (1,481 chars, Free/Go); pending formal `AC-07` UI log & Phase 5–6 eval. |
-| Extended v1 package | Pre-release draft | `instructions/extended/apex-extended.txt` (4,170 chars, Plus/Pro/Enterprise/Business/Education); pending `EX-AC-08` UI log & Phase 5–6 eval. |
+| Extended v1 package | Pre-release draft | `instructions/extended/apex-extended.txt` (4,270 chars, Plus/Pro/Enterprise/Business/Education); pending `EX-AC-08` UI log & Phase 5–6 eval. |
 | Operator instructions & 10 protocols | Planned | Not yet authored (Phases 3–4). |
 | Evaluation datasets, rubrics, baselines & reports | Planned | No controlled benchmarks have been run (Phases 5–6). |
 | Automated CI workflows | Planned | Not yet configured (Phase 7). |

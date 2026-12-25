@@ -1,6 +1,6 @@
 # APEX Technical Architecture
 
-> **Status:** Phase 0 — Foundation. This document defines the **conceptual** architecture for APEX and the planned structure of its repository artifacts. No runtime orchestration engine exists, and no instruction packages, protocols, or evaluation harnesses have been implemented yet.
+> **Status:** Initial Phase 0 architecture baseline. Subsequent phases have added pre-release `Compact v1.1` (`instructions/compact/`) and `Extended v1` (`instructions/extended/`) instruction packages (live UI verification pending). No runtime orchestration engine exists, empirical performance superiority is not established, and Phase 3 (`instructions/operator/`) has not started.
 
 ## 1. Architectural Nature: Conceptual Modules vs. Executable Software
 
@@ -163,8 +163,9 @@ scripts/       Lightweight, dependency-minimal validation and utility tooling.
 
 ### Current Status
 
-- `scripts/validate_repo.py` exists in Phase 0 to validate repository layout, relative Markdown links, requirement ID integrity, cross-file consistency, and license completeness.
-- `evaluation/rubrics/`, `evaluation/datasets/`, `evaluation/baselines/`, `evaluation/reports/`, `tests/`, and `.github/workflows/` are intentionally empty directories reserved for Phases 5–7.
+- Phase 0 foundation is complete; `scripts/validate_repo.py`, `scripts/instruction_budget.py`, `scripts/instruction_lint.py`, and static/parity unit tests in `tests/` exist (Python stdlib only).
+- Pre-release drafts exist for `instructions/compact/` (`Compact v1.1`) and `instructions/extended/` (`Extended v1`), both pending manual live-UI verification and controlled benchmarking.
+- `instructions/operator/`, `protocols/`, `evaluation/rubrics/`, `evaluation/datasets/`, `evaluation/baselines/`, `evaluation/reports/`, and `.github/workflows/` remain empty directories reserved for Phases 3–7.
 
 ## 7. Platform Constraints
 
