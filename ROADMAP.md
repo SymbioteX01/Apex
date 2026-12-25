@@ -1,14 +1,14 @@
 # APEX Development Roadmap
 
-> **Status:** Phase 0 — Foundation. APEX follows an eight-phase plan (Phase 0 through Phase 7). No dates are fabricated; progression is gated by completion of each phase's exit criteria and empirical verification rather than arbitrary calendar targets.
+> **Status:** Phase 2 — Extended Intelligence Package (pre-release on `feat/extended-v1`; not yet merged or released). APEX follows an eight-phase plan (Phase 0 through Phase 7). No dates are fabricated; progression is gated by completion of each phase's exit criteria and empirical verification rather than arbitrary calendar targets.
 
 ## Overview
 
 | Phase | Name | Primary Location(s) | Status | Depends On |
 | --- | --- | --- | --- | --- |
-| **Phase 0** | Foundation | `README.md`, `docs/`, governance, `scripts/validate_repo.py` | Current (completing foundation) | — |
-| **Phase 1** | Compact ChatGPT Custom Instructions | `instructions/compact/`, `tests/` | Planned | Phase 0 |
-| **Phase 2** | Extended ChatGPT Custom Instructions | `instructions/extended/`, `tests/` | Planned | Phase 1 |
+| **Phase 0** | Foundation | `README.md`, `docs/`, governance, `scripts/validate_repo.py` | Completed | — |
+| **Phase 1** | Compact ChatGPT Custom Instructions | `instructions/compact/`, `tests/` | Pre-release draft (`Compact v1.1`); pending `AC-07` UI log | Phase 0 |
+| **Phase 2** | Extended ChatGPT Custom Instructions | `instructions/extended/`, `tests/` | Pre-release draft (`Extended v1`); pending `EX-AC-08` UI log | Phase 1 |
 | **Phase 3** | Operator-Specific Instruction Package | `instructions/operator/`, `tests/` | Planned | Phases 1–2 |
 | **Phase 4** | Ten Specialized Intelligence Protocols | `protocols/`, `tests/` | Planned | Phases 1–3 |
 | **Phase 5** | Evaluation & Benchmarking Framework | `evaluation/rubrics/`, `evaluation/datasets/`, `evaluation/baselines/` | Planned | Phases 0–4 |
@@ -17,7 +17,7 @@
 
 ---
 
-## Phase 0 — Foundation *(Current)*
+## Phase 0 — Foundation *(Completed)*
 
 **Goal:** Establish a clean, honest, maintainable repository foundation before authoring any instruction text.
 
@@ -25,7 +25,7 @@
 - **Key Requirements:** `FR-011`, `NFR-003`, `NFR-005`–`NFR-008`, `SEC-004`, `SEC-007`, `TEST-001`, `TEST-002`.
 - **Exit Criteria:** `python scripts/validate_repo.py` passes with exit code `0`; maintainer confirms repository hosting metadata (copyright owner, security contact, remote URL); no unverified claims or premature instruction files exist.
 
-## Phase 1 — Compact ChatGPT Custom Instructions *(Planned)*
+## Phase 1 — Compact ChatGPT Custom Instructions *(Pre-release Draft — Pending `AC-07`)*
 
 **Goal:** Author the lean, high-signal compact core package suitable for strict entry-tier Custom Instruction budgets.
 
@@ -33,7 +33,7 @@
 - **Key Requirements:** `FR-001`, `FR-005`–`FR-007`, `NFR-001`, `NFR-002`, `REL-001`, `REL-006`, `SEC-001`, `SEC-002`, `SEC-006`, `TEST-003`.
 - **Exit Criteria:** Package fits strictly within the verified compact budget, aligns with `DP-01`–`DP-10`, passes static tests and security review, and documents exact setup steps and tier caveats.
 
-## Phase 2 — Extended ChatGPT Custom Instructions *(Planned)*
+## Phase 2 — Extended ChatGPT Custom Instructions *(Pre-release Draft — Pending `EX-AC-08`)*
 
 **Goal:** Author the extended core package for larger Custom Instruction tiers and custom assistant profiles without contradicting compact invariants.
 

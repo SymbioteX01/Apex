@@ -25,6 +25,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Offline repository validation tool:
   - `scripts/validate_repo.py` (Python standard library only) checking repository structure, relative Markdown links and anchors, requirement ID uniqueness and traceability, module/phase consistency, placeholder hygiene, and Apache 2.0 license completeness.
 
+- Phase 1 Compact Custom Instructions package (pre-release drafts on `feat/compact-v1.1-refinement`, base of this branch):
+  - `instructions/compact/SPECIFICATION.md`, `instructions/compact/apex-compact.txt` (`Compact v1.1`, 1,481 chars / 1,489 CRLF), `instructions/compact/README.md`.
+  - `scripts/instruction_budget.py` and `tests/test_instruction_budget.py` (dual-metric code-point + UTF-16 budget helper and unit tests).
+  - `tests/test_compact_instructions.py` (static lint checks, `R1`–`R5` clauses, and negative fixtures).
+- Phase 2 Extended Intelligence Package (pre-release on `feat/extended-v1`):
+  - `instructions/extended/SPECIFICATION.md` — full specification, `S0`–`S10` definitions, Compact v1.1 parity matrix, budget allocation, exclusions, and `EX-AC-01`–`EX-AC-09`.
+  - `instructions/extended/apex-extended.txt` — 11-section (`S0`–`S10`), 4,170-char pure-ASCII payload (`4,181` CRLF; `830` LF reserve below 5,000) for Plus/Pro/Enterprise/Business/Education tiers.
+  - `instructions/extended/README.md` — eligibility warning, Compact vs. Extended guide, do-not-combine notice, exact measurements, traceability, limitations, and `PENDING` manual UI record (`EX-AC-08`).
+  - `scripts/instruction_lint.py` — shared stdlib static lint and invariant-parity helpers.
+  - `tests/test_extended_instructions.py` — packaging, budget, `S0`–`S10` order, semantic coverage, Compact↔Extended parity, contradiction checks, and negative fixtures.
+- Extended `scripts/validate_repo.py` with required Compact/Extended files, module consistency checks across Compact and Extended READMEs, and `check_extended_package` verification.
+
 ### Notes
 
-- No Custom Instructions packages, specialized intelligence protocols, evaluation datasets, baselines, benchmark reports, automated CI workflows, or instruction test suites exist yet. All remain planned for Phases 1–7.
+- Operator instructions (`instructions/operator/`), the ten specialized protocols (`protocols/`), evaluation datasets/rubrics/baselines/reports (`evaluation/`), and CI workflows (`.github/workflows/`) remain planned for Phases 3–7.
+- Manual live-UI save/reload logs (`AC-07`, `EX-AC-08`) remain `PENDING`. No empirical performance superiority claims are made for either Compact v1.1 or Extended v1.

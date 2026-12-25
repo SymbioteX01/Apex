@@ -2,8 +2,8 @@
 
 **A structured, evidence-oriented instruction-engineering framework for AI assistants.**
 
-> **Development Status:** Phase 0 — Foundation.
-> **Installation Status:** **Not yet released.** No deployable Custom Instructions packages, specialized protocols, or empirical benchmark results are available yet.
+> **Development Status:** Phase 2 — Extended Intelligence Package (pre-release drafts for Compact v1.1 and Extended v1 exist on `feat/extended-v1`; pending live-UI logs and Phase 5–6 empirical evaluation).
+> **Installation Status:** **Not yet released.** Pre-release drafts exist in `instructions/compact/` and `instructions/extended/`, with manual UI verification and reproducible benchmarks still pending.
 
 ---
 
@@ -15,12 +15,12 @@ APEX is **not** a new AI model, chatbot application, backend service, or machine
 
 See [docs/VISION.md](docs/VISION.md) for product objectives, intended users, and explicit scope boundaries.
 
-## Key Capabilities (Planned)
+## Key Capabilities
 
-All five core deliverables below are **planned** for Phases 1–6 and are **not yet implemented**:
+Core deliverables are tracked across Phases 1–6 (no empirical performance superiority is claimed yet):
 
-1. **Compact ChatGPT Custom Instructions package** (`instructions/compact/`) — Lean core instructions engineered for tight tier-dependent character budgets. *(Planned: Phase 1)*
-2. **Extended ChatGPT Custom Instructions package** (`instructions/extended/`) — Expanded core instructions for larger instruction budgets with deeper routing, verification, and communication guidance. *(Planned: Phase 2)*
+1. **Compact ChatGPT Custom Instructions package** (`instructions/compact/`) — Pre-release `Compact v1.1` (1,481 chars, Free/Go 1,500-char tier; pending `AC-07` UI log).
+2. **Extended ChatGPT Custom Instructions package** (`instructions/extended/`) — Pre-release `Extended v1` (4,170 chars, Plus/Pro/Enterprise/Business/Education 5,000-char tier; pending `EX-AC-08` UI log).
 3. **Operator-specific instruction package** (`instructions/operator/`) — Agentic execution instructions emphasizing state tracking, minimal actions, post-action verification, irreversible-action confirmation, and prompt-injection resistance. *(Planned: Phase 3)*
 4. **Ten specialized intelligence protocols** (`protocols/`) — On-demand domain/workflow protocols that extend core invariants without bloating always-on instructions. *(Planned: Phase 4)*
 5. **Reproducible evaluation and benchmarking system** (`evaluation/`) — Task-specific rubrics, versioned datasets, baseline comparisons, and honest empirical reports. *(Planned: Phases 5–6)*
@@ -64,8 +64,8 @@ APEX/
 │   ├── LIMITATIONS.md         # Structural and empirical limitations (implemented)
 │   └── REQUIREMENTS.md        # Traceable FR/NFR/REL/SEC/TEST specifications (implemented)
 ├── instructions/
-│   ├── compact/               # Planned: Phase 1 (currently empty)
-│   ├── extended/              # Planned: Phase 2 (currently empty)
+│   ├── compact/               # Phase 1 pre-release: Compact v1.1 (pending AC-07 UI log)
+│   ├── extended/              # Phase 2 pre-release: Extended v1 (pending EX-AC-08 UI log)
 │   └── operator/              # Planned: Phase 3 (currently empty)
 ├── protocols/                 # Planned: Phase 4 — ten specialized protocols (currently empty)
 ├── evaluation/
@@ -73,9 +73,11 @@ APEX/
 │   ├── datasets/              # Planned: Phase 5 (currently empty)
 │   ├── baselines/             # Planned: Phase 5 (currently empty)
 │   └── reports/               # Planned: Phase 6 (currently empty)
-├── tests/                     # Planned: Phases 1–7 automated checks (currently empty)
+├── tests/                     # Budget, Compact v1.1, and Extended v1 static/parity tests
 ├── scripts/
-│   └── validate_repo.py       # Offline repository integrity validator (implemented, stdlib only)
+│   ├── validate_repo.py       # Offline repository integrity validator (stdlib only)
+│   ├── instruction_budget.py  # Dual-metric code-point + UTF-16 budget helper (stdlib only)
+│   └── instruction_lint.py    # Shared static lint & invariant-parity helpers (stdlib only)
 └── .github/
     └── workflows/             # Planned: Phase 7 CI automation (currently empty)
 ```
@@ -87,11 +89,12 @@ APEX/
 | Area | Status | Details |
 | --- | --- | --- |
 | Foundation docs & governance | Implemented (Phase 0) | Vision, architecture, design principles, requirements, limitations, roadmap, license, and governance files exist. |
-| Repository validator | Implemented (Phase 0) | `scripts/validate_repo.py` checks structure, relative Markdown links, requirement IDs, module consistency, and license integrity using Python stdlib only. |
-| Compact / Extended / Operator instructions | Planned | Not yet authored (Phases 1–3). |
-| Ten specialized protocols | Planned | Not yet authored (Phase 4). |
-| Evaluation datasets, rubrics, baselines & reports | Planned | No empirical benchmarks have been run (Phases 5–6). |
-| Automated CI workflows & instruction test suite | Planned | Not yet configured (Phases 1–7). |
+| Repository validator & lint tooling | Implemented (Phases 0–2) | `scripts/validate_repo.py`, `scripts/instruction_budget.py`, and `scripts/instruction_lint.py` (Python stdlib only). |
+| Compact v1.1 package | Pre-release draft | `instructions/compact/apex-compact.txt` (1,481 chars, Free/Go); pending formal `AC-07` UI log & Phase 5–6 eval. |
+| Extended v1 package | Pre-release draft | `instructions/extended/apex-extended.txt` (4,170 chars, Plus/Pro/Enterprise/Business/Education); pending `EX-AC-08` UI log & Phase 5–6 eval. |
+| Operator instructions & 10 protocols | Planned | Not yet authored (Phases 3–4). |
+| Evaluation datasets, rubrics, baselines & reports | Planned | No controlled benchmarks have been run (Phases 5–6). |
+| Automated CI workflows | Planned | Not yet configured (Phase 7). |
 
 ## Roadmap Summary
 
@@ -99,9 +102,9 @@ APEX follows an eight-phase plan (Phase 0 through Phase 7). See [ROADMAP.md](ROA
 
 | Phase | Title | Status |
 | --- | --- | --- |
-| **Phase 0** | Foundation | Current (foundation complete pending review) |
-| **Phase 1** | Compact ChatGPT Custom Instructions | Planned |
-| **Phase 2** | Extended ChatGPT Custom Instructions | Planned |
+| **Phase 0** | Foundation | Completed |
+| **Phase 1** | Compact ChatGPT Custom Instructions | Pre-release draft (`Compact v1.1`, pending `AC-07`) |
+| **Phase 2** | Extended ChatGPT Custom Instructions | Pre-release draft (`Extended v1`, pending `EX-AC-08`) |
 | **Phase 3** | Operator-Specific Instruction Package | Planned |
 | **Phase 4** | Ten Specialized Intelligence Protocols | Planned |
 | **Phase 5** | Evaluation & Benchmarking Framework | Planned |
