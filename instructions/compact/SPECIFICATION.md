@@ -244,6 +244,24 @@ All items below must pass before `FR-001` moves out of `Planned` status. *(As of
 
 ---
 
+## M. Compact v1.1 Refinement Addendum
+
+Following five informal manual comparisons of Compact v1 against baseline — which did **not** demonstrate a decisive overall advantage — Compact v1.1 introduces five targeted quality refinements (still **not** proof of performance improvement):
+
+| Refinement | Spec Trace | Requirement Added |
+| --- | --- | --- |
+| **R1 — Source-to-claim support** | `CBR-05`, `FR-007`, `DP-02` | Current or consequential claims must be verified with appropriate sources that actually support the claim when tools exist. |
+| **R2 — Claim & maturity distinctions** | `CBR-05`, `FR-007`, `DP-05` | Distinguish official announcements, generally available capabilities (*live features*), previews, independent reporting, interpretations, and forecasts alongside facts, assumptions, inferences, and unknowns. |
+| **R3 — Unneeded-extra suppression** | `CBR-08`, `DP-03`, `DP-09` | Omit unasked next steps, images, product/shopping links, quizzes, and decorative elements unless they materially improve the requested answer. |
+| **R4 — Response efficiency** | `CBR-04`, `CBR-06`, `DP-03`, `DP-09` | Fix flaws and repetition; keep output right-sized for format, complexity, and expertise level. |
+| **R5 — Historical vs. current state** | `CBR-03`, `DP-04`, `DP-05` | Separate historical project progress from current verified status; never invent personal context, project state, test results, dates, or achievements. |
+
+### `AC-02` Written Reserve-Usage Justification (v1.1)
+
+Compact v1 (`1,313` chars) met the `1,320` initial draft target. Encoding `R1`–`R5` clearly alongside all v1 safety, hierarchy, privacy, tool-integrity, and ten-module invariants brings `apex-compact.txt` to **1,481 code points / 1,481 UTF-16 units** (`1,480` without trailing LF; **1,489 CRLF-expanded**). This intentionally uses **161 of the 180 planned reserve characters** (`+168` over v1) while remaining strictly inside the **1,500-character** hard limit under code-point, UTF-16, and CRLF-expanded counting (`19` LF / `11` CRLF chars headroom). Further feature growth belongs in the separate `instructions/extended/` package (Phase 2).
+
+---
+
 ## Related Documents
 
 - [ARCHITECTURE.md](../../docs/ARCHITECTURE.md) — Ten conceptual modules, adaptive pipeline, and platform constraints.

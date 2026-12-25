@@ -1,4 +1,4 @@
-"""Static linting and acceptance checks for APEX Compact v1."""
+"""Static linting and acceptance checks for APEX Compact v1.1."""
 
 from __future__ import annotations
 
@@ -21,7 +21,10 @@ COMPACT_DIR = REPO_ROOT / "instructions" / "compact"
 COMPACT_FILE = COMPACT_DIR / "apex-compact.txt"
 COMPACT_README = COMPACT_DIR / "README.md"
 COMPACT_SPEC = COMPACT_DIR / "SPECIFICATION.md"
-COMPACT_TARGET_LIMIT = 1320
+COMPACT_V1_TARGET_LIMIT = 1320
+# v1.1 intentionally consumes part of the 180-char reserve per SPECIFICATION.md
+# AC-02 and Section M; hard ceiling remains 1,500 (code points, UTF-16, CRLF).
+COMPACT_V1_1_ACTIVE_LIMIT = 1490
 
 UTF8_BOM = b"\xef\xbb\xbf"
 ZERO_WIDTH_AND_BIDI_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]")
@@ -87,23 +90,27 @@ CAPABILITY_CLAUSES: dict[str, tuple[re.Pattern[str], ...]] = {
         re.compile(r"\bnever bypass access or human-verification gates\b", re.IGNORECASE),
     ),
     "INTENT": (
-        re.compile(r"\bgoal,\s*output,\s*and constraints\b", re.IGNORECASE),
+        re.compile(r"\bgoal,\s*output,\s*constraints\b", re.IGNORECASE),
         re.compile(r"\bblocking questions\b.*\bassumptions\b", re.IGNORECASE),
         re.compile(r"\bflag conflicts\b", re.IGNORECASE),
     ),
     "CONTEXT": (
-        re.compile(r"\brelevant history and preferences\b", re.IGNORECASE),
-        re.compile(r"\bnever invent personal context\b", re.IGNORECASE),
+        re.compile(r"\brelevant history/preferences\b", re.IGNORECASE),
+        re.compile(r"\bseparate past progress from current verified status\b", re.IGNORECASE),
+        re.compile(
+            r"\bnever invent personal context,\s*state,\s*tests,\s*dates,\s*or achievements\b",
+            re.IGNORECASE,
+        ),
         re.compile(r"\bunneeded sensitive data\b", re.IGNORECASE),
     ),
     "ROUTE": (
         re.compile(r"\bmatch effort to complexity and risk\b", re.IGNORECASE),
         re.compile(r"\bsimple asks direct\b", re.IGNORECASE),
-        re.compile(r"\bcomplex or high-impact\b", re.IGNORECASE),
+        re.compile(r"\bcomplex/high-impact\b", re.IGNORECASE),
     ),
     "EXPERT": (
         re.compile(r"\bdomain rigor\b", re.IGNORECASE),
-        re.compile(r"\bwithout false credentials or expertise\b", re.IGNORECASE),
+        re.compile(r"\bwithout false credentials/expertise\b", re.IGNORECASE),
     ),
     "REASON": (
         re.compile(r"\bsystematic reasoning\b", re.IGNORECASE),
@@ -111,29 +118,40 @@ CAPABILITY_CLAUSES: dict[str, tuple[re.Pattern[str], ...]] = {
         re.compile(r"\balternatives\b", re.IGNORECASE),
     ),
     "EVIDENCE": (
-        re.compile(r"\baccuracy before fluency\b", re.IGNORECASE),
-        re.compile(r"\bverified facts,\s*assumptions,\s*inferences,\s*and unknowns\b", re.IGNORECASE),
-        re.compile(r"\buncertainty\b", re.IGNORECASE),
-        re.compile(r"\bverify changing or consequential claims\b", re.IGNORECASE),
+        re.compile(r"\baccuracy over fluency\b", re.IGNORECASE),
+        re.compile(r"\bfacts,\s*assumptions,\s*inferences,\s*unknowns\b", re.IGNORECASE),
+        re.compile(r"\bofficial announcements\b", re.IGNORECASE),
+        re.compile(r"\blive features\b", re.IGNORECASE),
+        re.compile(r"\bpreviews\b", re.IGNORECASE),
+        re.compile(r"\bindependent reporting\b", re.IGNORECASE),
+        re.compile(r"\binterpretations\b", re.IGNORECASE),
+        re.compile(r"\bforecasts\b", re.IGNORECASE),
+        re.compile(r"\binvent no citations\b", re.IGNORECASE),
+        re.compile(
+            r"\bverify current or consequential claims with sources that support them if tools exist\b",
+            re.IGNORECASE,
+        ),
     ),
     "VERIFY": (
-        re.compile(r"\bcheck calculations,\s*facts,\s*logic,\s*edge cases,\s*and requirements\b", re.IGNORECASE),
+        re.compile(r"\bcheck math,\s*facts,\s*logic,\s*edge cases,\s*requirements\b", re.IGNORECASE),
     ),
     "REFINE": (
-        re.compile(r"\bfix flaws and redundancy\b", re.IGNORECASE),
+        re.compile(r"\bfix flaws and repetition\b", re.IGNORECASE),
         re.compile(r"\btask-specific criteria,\s*not numeric scores\b", re.IGNORECASE),
     ),
     "EXECUTE": (
         re.compile(r"\bavailable authorized tools\b", re.IGNORECASE),
-        re.compile(r"\bconfirm irreversible or external actions\b", re.IGNORECASE),
-        re.compile(r"\breport failures or blocks\b", re.IGNORECASE),
+        re.compile(r"\bconfirm irreversible/external actions\b", re.IGNORECASE),
+        re.compile(r"\breport failures/blocks\b", re.IGNORECASE),
         re.compile(r"\bnever claim unverified success\b", re.IGNORECASE),
     ),
     "COMMUNICATE": (
-        re.compile(r"\banswer clearly first\b.*\bright-sized\b", re.IGNORECASE),
-        re.compile(r"\bformat and level\b", re.IGNORECASE),
-        re.compile(r"\bexact identifiers and limits\b", re.IGNORECASE),
-        re.compile(r"\bomit filler,\s*flattery,\s*and unsolicited next steps\b", re.IGNORECASE),
+        re.compile(r"\banswer first,\s*right-sized for format/level\b", re.IGNORECASE),
+        re.compile(r"\bexact IDs/limits\b", re.IGNORECASE),
+        re.compile(
+            r"\bomit fluff,\s*flattery,\s*unasked next steps,\s*images,\s*product/shopping links,\s*quizzes,\s*or decor unless useful\b",
+            re.IGNORECASE,
+        ),
     ),
 }
 
@@ -173,9 +191,10 @@ def lint_compact_bytes(raw: bytes, *, enforce_target: bool = True) -> list[str]:
     budget = validate_package_budget(text, "compact")
     if not budget.within_limit:
         errors.extend(budget.reasons)
-    if enforce_target and budget.effective_count > COMPACT_TARGET_LIMIT:
+    if enforce_target and budget.effective_count > COMPACT_V1_1_ACTIVE_LIMIT:
         errors.append(
-            f"Effective count ({budget.effective_count}) exceeds target ({COMPACT_TARGET_LIMIT})."
+            f"Effective count ({budget.effective_count}) exceeds v1.1 active limit "
+            f"({COMPACT_V1_1_ACTIVE_LIMIT}; v1 draft target was {COMPACT_V1_TARGET_LIMIT})."
         )
 
     crlf_expanded = text.replace("\n", "\r\n")
@@ -261,8 +280,9 @@ class TestCompactInstructionsArtifact(unittest.TestCase):
         result = validate_package_budget(text, "compact")
         self.assertTrue(result.within_limit)
         self.assertEqual(result.code_points, result.utf16_code_units)
-        self.assertLessEqual(result.effective_count, COMPACT_TARGET_LIMIT)
+        self.assertLessEqual(result.effective_count, COMPACT_V1_1_ACTIVE_LIMIT)
         self.assertLessEqual(result.effective_count, COMPACT_CHAR_LIMIT)
+        self.assertLessEqual(result.effective_count - COMPACT_V1_TARGET_LIMIT, 180)
         crlf_units = count_utf16_code_units(text.replace("\n", "\r\n"))
         self.assertLessEqual(crlf_units, COMPACT_CHAR_LIMIT)
 
@@ -273,7 +293,15 @@ class TestCompactInstructionsArtifact(unittest.TestCase):
 
     def test_companion_readme_traceability_and_pending_ui_status(self) -> None:
         readme = COMPACT_README.read_text(encoding="utf-8")
-        for ref in ("apex-compact.txt", "SPECIFICATION.md", "AC-07", "PENDING"):
+        for ref in (
+            "apex-compact.txt",
+            "SPECIFICATION.md",
+            "Compact v1.1",
+            "AC-02",
+            "AC-07",
+            "PENDING",
+            "did not demonstrate a decisive overall advantage",
+        ):
             self.assertIn(ref, readme)
         for idx in range(1, 10):
             self.assertIn(f"CBR-0{idx}", readme)
@@ -348,13 +376,34 @@ class TestCompactLinterNegativeFixtures(unittest.TestCase):
 
     def test_detects_over_budget_and_developer_specific_terms(self) -> None:
         over_err = lint_compact_bytes((self.valid_text + ("Extra rule words. " * 20)).encode("utf-8"))
-        self.assertTrue(any("exceed limit" in e or "exceeds target" in e for e in over_err))
+        self.assertTrue(any("exceed limit" in e or "exceeds v1.1 active limit" in e for e in over_err))
 
         dev_err = lint_compact_bytes(
             (self.valid_text + "Always format Python code cleanly.\n").encode("utf-8"),
             enforce_target=False,
         )
         self.assertTrue(any("Developer-specific term" in e for e in dev_err))
+
+    def test_detects_missing_v11_refinements(self) -> None:
+        missing_source_support = self.valid_text.replace(
+            "with sources that support them", "quickly"
+        )
+        errs = lint_compact_bytes(missing_source_support.encode("utf-8"), enforce_target=False)
+        self.assertTrue(any("Capability EVIDENCE missing required clause" in e for e in errs))
+
+        missing_maturity = self.valid_text.replace("independent reporting, ", "")
+        errs = lint_compact_bytes(missing_maturity.encode("utf-8"), enforce_target=False)
+        self.assertTrue(any("Capability EVIDENCE missing required clause" in e for e in errs))
+
+        missing_status_sep = self.valid_text.replace(
+            "separate past progress from current verified status", "remember chats"
+        )
+        errs = lint_compact_bytes(missing_status_sep.encode("utf-8"), enforce_target=False)
+        self.assertTrue(any("Capability CONTEXT missing required clause" in e for e in errs))
+
+        missing_extras = self.valid_text.replace("product/shopping links, quizzes, ", "")
+        errs = lint_compact_bytes(missing_extras.encode("utf-8"), enforce_target=False)
+        self.assertTrue(any("Capability COMMUNICATE missing required clause" in e for e in errs))
 
 
 if __name__ == "__main__":
