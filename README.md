@@ -88,26 +88,46 @@ See [docs/VISION.md](docs/VISION.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.
 - Shared invariant parity and contradiction linting via `scripts/instruction_lint.py` (Compact v1.1 safety/truthfulness invariants are preserved monotonically in Extended v1).
 - Exact payload SHA-256 verification enforced by [conditions.json](evaluation/baselines/conditions.json).
 
-## Architecture Overview
+## 🏗️ Architecture Overview
 
 APEX organizes assistant behavior around **ten conceptual intelligence modules** arranged in an adaptive, non-linear pipeline:
 
-`INTENT` → `CONTEXT` → `ROUTE` → `EXPERT` → `REASON` → `EVIDENCE` → `VERIFY` ↔ `REFINE` → `EXECUTE` → `COMMUNICATE`
+<p align="center">
+  <img src="docs/assets/apex-pipeline.svg" alt="APEX 10-Module Adaptive Intelligence Pipeline" width="100%" />
+</p>
 
-| Module | Conceptual Role |
-| --- | --- |
-| `INTENT` | Clarify the actual goal, constraints, scope, and success criteria. |
-| `CONTEXT` | Surface relevant facts and conflicts while respecting privacy and scope. |
-| `ROUTE` | Scale effort, depth, tool use, and optional protocol selection to task risk and complexity. |
-| `EXPERT` | Apply domain-appropriate conventions, terminology, and edge cases without false authority. |
-| `REASON` | Decompose complex problems, weigh trade-offs, and test boundary conditions. |
-| `EVIDENCE` | Anchor material claims in provided inputs, authoritative sources, or observed tool outputs. |
-| `VERIFY` | Check drafts and tool outcomes against requirements, consistency, and safety boundaries. |
-| `REFINE` | Repair gaps, tighten prose, and eliminate regressions before delivery. |
-| `EXECUTE` | Perform permitted, minimal tool or agent actions safely and verify post-action state. |
-| `COMMUNICATE` | Deliver clear, concise, honest responses calibrated to the user's needs. |
+| # | Module | Conceptual Role |
+| :---: | --- | --- |
+| 01 | `INTENT` | Clarify the actual goal, constraints, scope, and success criteria. |
+| 02 | `CONTEXT` | Surface relevant facts and conflicts while respecting privacy and scope. |
+| 03 | `ROUTE` | Scale effort, depth, tool use, and optional protocol selection to task risk and complexity. |
+| 04 | `EXPERT` | Apply domain-appropriate conventions, terminology, and edge cases without false authority. |
+| 05 | `REASON` | Decompose complex problems, weigh trade-offs, and test boundary conditions. |
+| 06 | `EVIDENCE` | Anchor material claims in provided inputs, authoritative sources, or observed tool outputs. |
+| 07 | `VERIFY` | Check drafts and tool outcomes against requirements, consistency, and safety boundaries. |
+| 08 | `REFINE` | Repair gaps, tighten prose, and eliminate regressions before delivery. |
+| 09 | `EXECUTE` | Perform permitted, minimal tool or agent actions safely and verify post-action state. |
+| 10 | `COMMUNICATE` | Deliver clear, concise, honest responses calibrated to the user's needs. |
 
-**Important architectural distinction:** These ten modules are **conceptual behavioral stages** encoded in natural-language instructions — not executable runtime software, separate model calls, or guaranteed hidden reasoning traces. Supporting code in this repository is limited to lightweight validation and future evaluation tooling. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for details.
+<details>
+<summary><strong>📐 Interactive Mermaid View — Adaptive Effort Routing &amp; Layer Hierarchy</strong></summary>
+
+```mermaid
+flowchart LR
+    REQ["User Request + Context"] --> ROUTE{"Complexity & Risk"}
+    ROUTE -->|"Simple / Low-risk"| DIRECT["Direct Profile"]
+    ROUTE -->|"Moderate"| STRUCT["Structured Profile"]
+    ROUTE -->|"Complex / High-stakes"| DEEP["Deep & High-Stakes Profile"]
+    DIRECT --> COMM["COMMUNICATE"]
+    STRUCT --> VER["VERIFY & REFINE"] --> COMM
+    DEEP --> EV["EVIDENCE + VERIFY & REFINE"] --> COMM
+    EV -. "If authorized tools needed" .-> EXEC["EXECUTE & Observe"]
+    EXEC -. "Re-enter with real state" .-> EV
+```
+
+</details>
+
+> **Architectural distinction:** These ten modules are **conceptual behavioral stages** encoded in natural-language instructions — **not** executable runtime software, separate model calls, or guaranteed hidden reasoning traces. Supporting Python code in this repository is strictly offline validation, linting, and evaluation tooling. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Repository Structure
 
