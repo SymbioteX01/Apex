@@ -246,22 +246,49 @@ APEX follows an eight-phase plan (Phase 0 through Phase 7). See [ROADMAP.md](ROA
 | **Phase 6** | Empirical Testing, Calibration & Refinement | ⏳ Planned |
 | **Phase 7** | Release Readiness & Open-Source Packaging | ⏳ Planned |
 
-## Installation
+## ✅ Local Verification
 
-**Not yet released.** There are currently no installable packages, published releases, or finalized Custom Instructions text to copy into ChatGPT or Operator. Do not treat Phase 0 documentation as deployable instructions.
+**Installation status: Not yet released.** No tagged release exists yet (`v0.1.0` and `v1.0.0` are unscheduled pending empirical validation and CI gates in `TEST-007`). Pre-release drafts in `instructions/compact/` and `instructions/extended/` should be treated as unverified drafts pending live-UI logs and controlled benchmarking.
 
-To verify the Phase 0 foundation repository locally (requires Python 3.10+ with no external packages):
+Run the complete offline verification suite locally (Python 3.10+ stdlib only — zero `pip install` required):
 
 ```bash
-python scripts/validate_repo.py
+# Repository structure, links, anchors, requirements, payloads, benchmark & license
+python -B scripts/validate_repo.py
+
+# Dual-metric instruction character budgets (code points + UTF-16 units)
+python -B scripts/instruction_budget.py --package compact instructions/compact/apex-compact.txt
+python -B scripts/instruction_budget.py --package extended instructions/extended/apex-extended.txt
+
+# APEX-Bench v1 dataset schema, SHA-256 manifest, rubric, and condition hashes
+python -B scripts/apex_bench_cli.py validate
+
+# Full automated unit & integration test suite (66 tests)
+python -B -m unittest discover -s tests -v
 ```
 
-## Contributing
+## 🤝 Contributing
 
-Contributions are welcome once you have reviewed [CONTRIBUTING.md](CONTRIBUTING.md), [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md), and [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). Please do not submit invented benchmark claims, leaked system prompts, credentials, or personal data.
+Contributions are welcome after reviewing [CONTRIBUTING.md](CONTRIBUTING.md), [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md), and [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
 
-For security issues, prompt-injection regressions, hierarchy bypasses, or unsafe instruction guidance, follow [SECURITY.md](SECURITY.md) rather than opening public issues with actionable exploits.
+- Do **not** submit fabricated benchmark claims, leaked system prompts, credentials, or personal data (`SEC-004`, `SEC-005`).
+- Run `python -B scripts/validate_repo.py` and `python -B -m unittest discover -s tests -v` before opening a pull request.
+- Keep commits logically scoped using [Conventional Commits](https://www.conventionalcommits.org/).
 
-## License
+## 🔒 Security & Safety
+
+For prompt-injection regressions, hierarchy bypasses, unsafe instruction guidance, or credential exposures, follow [SECURITY.md](SECURITY.md) rather than opening a public issue containing actionable exploits.
+
+## 📄 License
 
 APEX is licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) for the complete license text.
+
+---
+
+<div align="center">
+  <img src="docs/assets/apex-logo.svg" alt="APEX Emblem" width="44" height="44" />
+  <br />
+  <sub><strong>APEX — Adaptive Performance &amp; Expert Intelligence</strong> · Built for honesty, rigor, and reproducibility.</sub>
+  <br />
+  <sub><a href="docs/VISION.md">Vision</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="docs/REQUIREMENTS.md">Requirements</a> · <a href="docs/LIMITATIONS.md">Limitations</a> · <a href="docs/APEX_BENCH.md">APEX-Bench</a> · <a href="CHANGELOG.md">Changelog</a></sub>
+</div>
