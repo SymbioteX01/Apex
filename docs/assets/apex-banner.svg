@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="APEX — Adaptive Performance and Expert Intelligence Banner">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="52%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#172038"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="18%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="60%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="logoL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="logoR" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94A3B8" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#heroBg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#dotGrid)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowCyan)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowIndigo)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Decorative subtle vector wave contours right side -->
+  <path d="M770,320 L920,105 L1060,320" fill="none" stroke="#38BDF8" stroke-opacity="0.10" stroke-width="1.5"/>
+  <path d="M845,320 L995,62 L1150,320" fill="none" stroke="#818CF8" stroke-opacity="0.12" stroke-width="1.5"/>
+  <path d="M930,320 L1080,120 L1200,295" fill="none" stroke="#34D399" stroke-opacity="0.09" stroke-width="1.5"/>
+  <circle cx="995" cy="62" r="3.5" fill="#818CF8" fill-opacity="0.55"/>
+  <circle cx="920" cy="105" r="3" fill="#38BDF8" fill-opacity="0.5"/>
+
+  <!-- Left Emblem -->
+  <g transform="translate(64,86)">
+    <rect x="0" y="0" width="148" height="148" rx="30" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="74" cy="74" r="54" fill="none" stroke="#38BDF8" stroke-opacity="0.15" stroke-width="1.5" stroke-dasharray="4 7"/>
+    <polygon points="74,25 32,112 53,112 74,63" fill="url(#logoL)"/>
+    <polygon points="74,25 116,112 95,112 74,63" fill="url(#logoR)"/>
+    <polygon points="74,63 57,98 91,98" fill="#0F172A"/>
+    <polygon points="74,71 62,94 86,94" fill="#38BDF8" fill-opacity="0.92"/>
+    <circle cx="74" cy="25" r="5" fill="#E0F2FE"/>
+  </g>
+
+  <!-- Brand Text -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="248" y="132" font-size="76" font-weight="800" letter-spacing="8" fill="url(#titleGrad)">APEX</text>
+    <text x="251" y="168" font-size="23" font-weight="600" letter-spacing="0.4" fill="#93C5FD">Adaptive Performance &amp; Expert Intelligence</text>
+    <rect x="251" y="185" width="540" height="2.5" rx="1.2" fill="url(#accentLine)"/>
+    <text x="251" y="216" font-size="16" font-weight="400" fill="#CBD5E1">Modular, evidence-oriented, reproducible instruction engineering for AI assistants</text>
+
+    <!-- Status Pills -->
+    <g transform="translate(251,238)">
+      <rect x="0" y="0" width="136" height="30" rx="15" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="16" cy="15" r="4" fill="#38BDF8"/>
+      <text x="28" y="20" font-size="12.5" font-weight="600" fill="#E2E8F0">Compact v1.1</text>
+
+      <rect x="148" y="0" width="130" height="30" rx="15" fill="#1E293B" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="164" cy="15" r="4" fill="#818CF8"/>
+      <text x="176" y="20" font-size="12.5" font-weight="600" fill="#E2E8F0">Extended v1</text>
+
+      <rect x="290" y="0" width="146" height="30" rx="15" fill="#1E293B" stroke="#34D399" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="306" cy="15" r="4" fill="#34D399"/>
+      <text x="318" y="20" font-size="12.5" font-weight="600" fill="#E2E8F0">APEX-Bench v1</text>
+
+      <rect x="448" y="0" width="150" height="30" rx="15" fill="#1E293B" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="464" cy="15" r="4" fill="#FBBF24"/>
+      <text x="476" y="20" font-size="12.5" font-weight="600" fill="#FDE68A">Not yet released</text>
+    </g>
+  </g>
+</svg>
