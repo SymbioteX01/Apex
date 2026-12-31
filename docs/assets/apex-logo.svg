@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="APEX Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="peakLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="peakRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2.5"/>
+  <!-- Outer subtle orbit ring -->
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#38BDF8" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <!-- Geometric prism peak (A) -->
+  <polygon points="64,22 28,96 46,96 64,54" fill="url(#peakLeft)"/>
+  <polygon points="64,22 100,96 82,96 64,54" fill="url(#peakRight)"/>
+  <!-- Inner apex crossbar facet -->
+  <polygon points="64,54 49,84 79,84" fill="#0F172A"/>
+  <polygon points="64,61 54,81 74,81" fill="#38BDF8" fill-opacity="0.9"/>
+  <!-- Crest node -->
+  <circle cx="64" cy="22" r="4.5" fill="#E0F2FE"/>
+</svg>
