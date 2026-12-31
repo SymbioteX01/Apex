@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" width="1100" height="260" role="img" aria-label="APEX Instruction Package Character Budget Utilization">
+  <defs>
+    <linearGradient id="budBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#131C31"/>
+    </linearGradient>
+    <linearGradient id="barCompact" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="barExtended" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="260" rx="16" fill="url(#budBg)" stroke="#334155" stroke-width="1.5"/>
+
+  <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <text x="38" y="40" font-size="18" font-weight="700" fill="#F8FAFC">Instruction Package Character Budgets</text>
+    <text x="38" y="61" font-size="12.5" fill="#94A3B8">Normalized to each package's documented tier limit · Pure ASCII, UTF-8, LF, zero BOM · Verified by scripts/instruction_budget.py</text>
+
+    <!-- Row 1: Compact v1.1 (1481 / 1500 = 98.73%) -->
+    <text x="38" y="106" font-size="14" font-weight="700" fill="#E2E8F0">Compact v1.1</text>
+    <text x="38" y="124" font-size="11.2" fill="#94A3B8">Free / Go tier (1,500 cap)</text>
+    <rect x="260" y="92" width="600" height="28" rx="8" fill="#1E293B" stroke="#334155"/>
+    <rect x="260" y="92" width="592" height="28" rx="8" fill="url(#barCompact)"/>
+    <text x="878" y="106" font-size="12.5" font-weight="700" fill="#38BDF8">1,481 / 1,500 LF</text>
+    <text x="878" y="123" font-size="11" fill="#94A3B8">1,489 CRLF · 19 LF reserve</text>
+
+    <!-- Row 2: Extended v1 (4270 / 5000 = 85.4%) -->
+    <text x="38" y="164" font-size="14" font-weight="700" fill="#E2E8F0">Extended v1</text>
+    <text x="38" y="182" font-size="11.2" fill="#94A3B8">Plus / Pro / Ent / Biz / Edu (5,000 cap)</text>
+    <rect x="260" y="150" width="600" height="28" rx="8" fill="#1E293B" stroke="#334155"/>
+    <rect x="260" y="150" width="512" height="28" rx="8" fill="url(#barExtended)"/>
+    <text x="878" y="164" font-size="12.5" font-weight="700" fill="#A5B4FC">4,270 / 5,000 LF</text>
+    <text x="878" y="181" font-size="11" fill="#94A3B8">4,281 CRLF · 730 LF reserve</text>
+
+    <!-- Row 3: Operator (Planned) -->
+    <text x="38" y="220" font-size="14" font-weight="700" fill="#CBD5E1">Operator Package</text>
+    <text x="38" y="238" font-size="11.2" fill="#64748B">Agentic / browser surface (Phase 3)</text>
+    <rect x="260" y="208" width="600" height="26" rx="8" fill="#0F172A" stroke="#475569" stroke-dasharray="6 5"/>
+    <text x="560" y="225" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748B">Planned — not yet authored</text>
+    <text x="878" y="225" font-size="12" font-weight="600" fill="#64748B">TBD</text>
+  </g>
+</svg>
