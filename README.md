@@ -67,15 +67,26 @@ Governed by `DP-01`–`DP-10` in [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIP
 
 See [docs/VISION.md](docs/VISION.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for product objectives, intended users, and explicit non-guarantees.
 
-## Key Capabilities
+## 📦 Instruction Packages
 
-Core deliverables are tracked across Phases 1–6 (no empirical performance superiority is claimed yet):
+> **Note:** Choose **one** core package matching your platform tier — **never paste Compact and Extended together.** No empirical performance superiority is claimed yet for either pre-release draft.
 
-1. **Compact ChatGPT Custom Instructions package** (`instructions/compact/`) — Pre-release `Compact v1.1` (1,481 chars, Free/Go 1,500-char tier; pending `AC-07` UI log).
-2. **Extended ChatGPT Custom Instructions package** (`instructions/extended/`) — Pre-release `Extended v1` (4,270 chars, Plus/Pro/Enterprise/Business/Education 5,000-char tier; pending `EX-AC-08` UI log).
-3. **Operator-specific instruction package** (`instructions/operator/`) — Agentic execution instructions emphasizing state tracking, minimal actions, post-action verification, irreversible-action confirmation, and prompt-injection resistance. *(Planned: Phase 3)*
-4. **Ten specialized intelligence protocols** (`protocols/`) — On-demand domain/workflow protocols that extend core invariants without bloating always-on instructions. *(Planned: Phase 4)*
-5. **Reproducible evaluation and benchmarking system** (`evaluation/`, `scripts/apex_bench/`) — `APEX-Bench v1` offline infrastructure implemented (`180` synthetic cases, 8-dimension rubric, blind workflow, deterministic checks, stats/reporting); **zero empirical model runs executed yet**. See [docs/APEX_BENCH.md](docs/APEX_BENCH.md).
+<p align="center">
+  <img src="docs/assets/apex-packages-budget.svg" alt="APEX Instruction Package Character Budgets" width="100%" />
+</p>
+
+| Package | Status | Target Surface / Tier | Budget (LF / CRLF) | Docs & Spec |
+| --- | --- | --- | --- | --- |
+| ⚡ **Compact v1.1** | Pre-release draft *(pending `AC-07` UI log)* | ChatGPT Custom Instructions — Free / Go | `1,481` / `1,489` of `1,500` | [Guide](instructions/compact/README.md) · [Spec](instructions/compact/SPECIFICATION.md) · [Payload](instructions/compact/apex-compact.txt) |
+| 🧠 **Extended v1** | Pre-release draft *(pending `EX-AC-08` UI log)* | Plus / Pro / Enterprise / Business / Education | `4,270` / `4,281` of `5,000` | [Guide](instructions/extended/README.md) · [Spec](instructions/extended/SPECIFICATION.md) · [Payload](instructions/extended/apex-extended.txt) |
+| 🤖 **Operator Package** | Planned *(Phase 3 — not started)* | Browser & tool-executing agents | TBD | `instructions/operator/` |
+| 🧩 **10 Specialized Protocols** | Planned *(Phase 4 — not started)* | On-demand domain/workflow extensions | Modular | `protocols/` |
+
+**Packaging guarantees (enforced automatically by `scripts/validate_repo.py` and `tests/`):**
+- Pure ASCII, valid UTF-8, LF-only line endings, zero BOM, single trailing LF, zero hidden control or zero-width characters.
+- Dual-metric validation (`Unicode code points` and `UTF-16 code units`) via `scripts/instruction_budget.py`.
+- Shared invariant parity and contradiction linting via `scripts/instruction_lint.py` (Compact v1.1 safety/truthfulness invariants are preserved monotonically in Extended v1).
+- Exact payload SHA-256 verification enforced by [conditions.json](evaluation/baselines/conditions.json).
 
 ## Architecture Overview
 
