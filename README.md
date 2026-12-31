@@ -1,9 +1,40 @@
-# APEX — Adaptive Performance & Expert Intelligence
+<div align="center">
 
-**A structured, evidence-oriented instruction-engineering framework for AI assistants.**
+<img src="docs/assets/apex-banner.svg" alt="APEX — Adaptive Performance & Expert Intelligence" width="100%" />
 
-> **Development Status:** `APEX-Bench v1` offline evaluation infrastructure implemented on `feat/apex-bench-v1` (delivering Phase 5 benchmark foundations early; pre-release drafts for Compact v1.1 and Extended v1 remain pending live-UI logs and empirical evaluation; Operator and protocols have not started).
-> **Installation Status:** **Not yet released.** Pre-release drafts exist in `instructions/compact/` and `instructions/extended/`, with manual UI verification and empirical benchmarks still pending.
+<p>
+  <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="License: Apache 2.0" /></a>
+  <img src="docs/assets/badges/status.svg" alt="Status: Not yet released" />
+  <img src="docs/assets/badges/python.svg" alt="Python 3.10+" />
+  <img src="docs/assets/badges/deps.svg" alt="Dependencies: stdlib only" />
+  <a href="instructions/compact/README.md"><img src="docs/assets/badges/compact.svg" alt="Compact v1.1: 1,481 / 1,500 chars" /></a>
+  <a href="instructions/extended/README.md"><img src="docs/assets/badges/extended.svg" alt="Extended v1: 4,270 / 5,000 chars" /></a>
+  <a href="docs/APEX_BENCH.md"><img src="docs/assets/badges/bench.svg" alt="APEX-Bench: 180 cases" /></a>
+  <img src="docs/assets/badges/tests.svg" alt="Tests: 66 passing" />
+  <img src="docs/assets/badges/evals.svg" alt="Live evaluations: 0 executed" />
+</p>
+
+<p>
+  <strong>A modular, evidence-oriented, reproducible instruction-engineering framework for AI assistants.</strong>
+</p>
+
+<p>
+  <a href="#-mission">Mission</a> ·
+  <a href="#-instruction-packages">Packages</a> ·
+  <a href="#-architecture-overview">Architecture</a> ·
+  <a href="#-apex-bench-v1">APEX-Bench v1</a> ·
+  <a href="#-roadmap">Roadmap</a> ·
+  <a href="#-local-verification">Verification</a> ·
+  <a href="#-contributing">Contributing</a>
+</p>
+
+</div>
+
+> **Development Status:** `APEX-Bench v1` offline evaluation infrastructure implemented on `feat/apex-bench-v1` (with this README overhaul on `docs/readme-overhaul`; pre-release drafts for Compact v1.1 and Extended v1 remain pending live-UI logs and empirical evaluation; Operator and protocols have not started).
+>
+> **Installation Status:** **Not yet released.** Pre-release drafts exist in `instructions/compact/` and `instructions/extended/`, with manual UI verification and controlled empirical benchmarks still pending.
+>
+> **Live Website Notice:** APEX is an instruction-engineering framework — **not** a web frontend, SaaS dashboard, or chatbot app (see [docs/VISION.md](docs/VISION.md)). No live website is currently deployed.
 
 ---
 
