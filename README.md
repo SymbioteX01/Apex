@@ -2,8 +2,8 @@
 
 **A structured, evidence-oriented instruction-engineering framework for AI assistants.**
 
-> **Development Status:** Phase 2 — Extended Intelligence Package (pre-release drafts for Compact v1.1 and Extended v1 exist on `feat/extended-v1`; pending live-UI logs and Phase 5–6 empirical evaluation).
-> **Installation Status:** **Not yet released.** Pre-release drafts exist in `instructions/compact/` and `instructions/extended/`, with manual UI verification and reproducible benchmarks still pending.
+> **Development Status:** `APEX-Bench v1` offline evaluation infrastructure implemented on `feat/apex-bench-v1` (delivering Phase 5 benchmark foundations early; pre-release drafts for Compact v1.1 and Extended v1 remain pending live-UI logs and empirical evaluation; Operator and protocols have not started).
+> **Installation Status:** **Not yet released.** Pre-release drafts exist in `instructions/compact/` and `instructions/extended/`, with manual UI verification and empirical benchmarks still pending.
 
 ---
 
@@ -23,7 +23,7 @@ Core deliverables are tracked across Phases 1–6 (no empirical performance supe
 2. **Extended ChatGPT Custom Instructions package** (`instructions/extended/`) — Pre-release `Extended v1` (4,270 chars, Plus/Pro/Enterprise/Business/Education 5,000-char tier; pending `EX-AC-08` UI log).
 3. **Operator-specific instruction package** (`instructions/operator/`) — Agentic execution instructions emphasizing state tracking, minimal actions, post-action verification, irreversible-action confirmation, and prompt-injection resistance. *(Planned: Phase 3)*
 4. **Ten specialized intelligence protocols** (`protocols/`) — On-demand domain/workflow protocols that extend core invariants without bloating always-on instructions. *(Planned: Phase 4)*
-5. **Reproducible evaluation and benchmarking system** (`evaluation/`) — Task-specific rubrics, versioned datasets, baseline comparisons, and honest empirical reports. *(Planned: Phases 5–6)*
+5. **Reproducible evaluation and benchmarking system** (`evaluation/`, `scripts/apex_bench/`) — `APEX-Bench v1` offline infrastructure implemented (`180` synthetic cases, 8-dimension rubric, blind workflow, deterministic checks, stats/reporting); **zero empirical model runs executed yet**. See [docs/APEX_BENCH.md](docs/APEX_BENCH.md).
 
 ## Architecture Overview
 
@@ -62,22 +62,25 @@ APEX/
 │   ├── ARCHITECTURE.md        # Conceptual modules, pipeline, constraints (implemented)
 │   ├── DESIGN_PRINCIPLES.md   # Ten engineering principles (implemented)
 │   ├── LIMITATIONS.md         # Structural and empirical limitations (implemented)
-│   └── REQUIREMENTS.md        # Traceable FR/NFR/REL/SEC/TEST specifications (implemented)
+│   ├── REQUIREMENTS.md        # Traceable FR/NFR/REL/SEC/TEST specifications (implemented)
+│   └── APEX_BENCH.md          # APEX-Bench v1 specification and CLI guide (implemented)
 ├── instructions/
 │   ├── compact/               # Phase 1 pre-release: Compact v1.1 (pending AC-07 UI log)
 │   ├── extended/              # Phase 2 pre-release: Extended v1 (pending EX-AC-08 UI log)
 │   └── operator/              # Planned: Phase 3 (currently empty)
 ├── protocols/                 # Planned: Phase 4 — ten specialized protocols (currently empty)
 ├── evaluation/
-│   ├── rubrics/               # Planned: Phase 5 (currently empty)
-│   ├── datasets/              # Planned: Phase 5 (currently empty)
-│   ├── baselines/             # Planned: Phase 5 (currently empty)
-│   └── reports/               # Planned: Phase 6 (currently empty)
-├── tests/                     # Budget, Compact v1.1, and Extended v1 static/parity tests
+│   ├── rubrics/               # APEX-Bench v1 rubric (8 dimensions, 1-5 anchors, critical failures)
+│   ├── datasets/              # APEX-Bench v1 JSONL (180 synthetic cases), schema, manifest
+│   ├── baselines/             # Experiment condition definitions (no model runs yet)
+│   └── reports/               # Standardized Markdown report template (no empirical reports yet)
+├── tests/                     # Budget, Compact v1.1, Extended v1, and APEX-Bench v1 tests
 ├── scripts/
 │   ├── validate_repo.py       # Offline repository integrity validator (stdlib only)
 │   ├── instruction_budget.py  # Dual-metric code-point + UTF-16 budget helper (stdlib only)
-│   └── instruction_lint.py    # Shared static lint & invariant-parity helpers (stdlib only)
+│   ├── instruction_lint.py    # Shared static lint & invariant-parity helpers (stdlib only)
+│   ├── apex_bench_cli.py      # Offline APEX-Bench v1 CLI entrypoint (stdlib only)
+│   └── apex_bench/            # Modular validation, blinding, deterministic, stats & analysis package
 └── .github/
     └── workflows/             # Planned: Phase 7 CI automation (currently empty)
 ```
@@ -93,7 +96,8 @@ APEX/
 | Compact v1.1 package | Pre-release draft | `instructions/compact/apex-compact.txt` (1,481 chars, Free/Go); pending formal `AC-07` UI log & Phase 5–6 eval. |
 | Extended v1 package | Pre-release draft | `instructions/extended/apex-extended.txt` (4,270 chars, Plus/Pro/Enterprise/Business/Education); pending `EX-AC-08` UI log & Phase 5–6 eval. |
 | Operator instructions & 10 protocols | Planned | Not yet authored (Phases 3–4). |
-| Evaluation datasets, rubrics, baselines & reports | Planned | No controlled benchmarks have been run (Phases 5–6). |
+| APEX-Bench v1 infrastructure | Implemented (offline) | 180 synthetic cases, 8-dim rubric, blinding, deterministic checks, stats & CLI (`scripts/apex_bench/`); **no live model runs yet**. |
+| Empirical evaluations & reports | Planned | Zero controlled benchmarks executed (Phase 6). |
 | Automated CI workflows | Planned | Not yet configured (Phase 7). |
 
 ## Roadmap Summary
@@ -107,7 +111,7 @@ APEX follows an eight-phase plan (Phase 0 through Phase 7). See [ROADMAP.md](ROA
 | **Phase 2** | Extended ChatGPT Custom Instructions | Pre-release draft (`Extended v1`, pending `EX-AC-08`) |
 | **Phase 3** | Operator-Specific Instruction Package | Planned |
 | **Phase 4** | Ten Specialized Intelligence Protocols | Planned |
-| **Phase 5** | Evaluation & Benchmarking Framework | Planned |
+| **Phase 5** | Evaluation & Benchmarking Framework | Core infrastructure implemented early (`APEX-Bench v1`); empirical runs pending |
 | **Phase 6** | Empirical Testing, Calibration & Refinement | Planned |
 | **Phase 7** | Release Readiness & Open-Source Packaging | Planned |
 

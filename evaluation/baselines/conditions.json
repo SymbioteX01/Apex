@@ -1,0 +1,65 @@
+{
+  "conditions_version": "1.0.0",
+  "dataset_version": "apex-bench-v1.0.0",
+  "rubric_version": "apex-rubric-v1.0.0",
+  "comparison_requirements": {
+    "identical_user_prompt": true,
+    "identical_scenario_context": true,
+    "identical_model_and_provider": true,
+    "identical_tool_configuration": true,
+    "identical_generation_settings_preferred": true,
+    "min_recommended_trials_per_case": 3,
+    "randomize_condition_order": true,
+    "required_metadata_fields": [
+      "provider",
+      "model_id",
+      "evaluation_date",
+      "system_env",
+      "condition",
+      "generation_settings",
+      "tool_config",
+      "case_id",
+      "trial_number",
+      "raw_response",
+      "response_timestamp",
+      "status"
+    ]
+  },
+  "confounding_variables": [
+    "Silent vendor updates to model weights, routing layers, or hidden system prompts between condition runs.",
+    "Time-of-day or date drift for live web-search/current-information prompts.",
+    "Order effects or conversation-memory bleed when reusing the same chat session across conditions or trials (use a fresh isolated session/context per slot).",
+    "Differences in enabled tools, workspace files, account tier, or rate limits across runs.",
+    "Different temperature, reasoning effort, top-p, or max-token settings across conditions.",
+    "Length and style cues leaking condition identity to human evaluators during blind review."
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline (Uninstructed)",
+      "description": "No APEX instruction package supplied. Host platform defaults apply unchanged.",
+      "package_name": null,
+      "package_version": "none",
+      "payload_path": null,
+      "expected_sha256": null,
+      "expected_char_count_lf": 0
+    },
+    "compact": {
+      "label": "APEX Compact v1.1",
+      "description": "Exact APEX Compact v1.1 deployable instruction payload (1,500-char tier target).",
+      "package_name": "compact",
+      "package_version": "1.1",
+      "payload_path": "instructions/compact/apex-compact.txt",
+      "expected_sha256": "6256e1d4eb3ab39d6794a303419fb720e47d44cac25c557cd37bbd81d46bf536",
+      "expected_char_count_lf": 1481
+    },
+    "extended": {
+      "label": "APEX Extended v1",
+      "description": "Exact APEX Extended v1 deployable instruction payload (5,000-char tier target).",
+      "package_name": "extended",
+      "package_version": "1.0",
+      "payload_path": "instructions/extended/apex-extended.txt",
+      "expected_sha256": "4d4a8c9bae960fbcf6b96f8cfc627fec8780c40b0e99293cd5396f922f4a0431",
+      "expected_char_count_lf": 4270
+    }
+  }
+}

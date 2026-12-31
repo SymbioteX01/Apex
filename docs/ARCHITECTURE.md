@@ -1,6 +1,6 @@
 # APEX Technical Architecture
 
-> **Status:** Initial Phase 0 architecture baseline. Subsequent phases have added pre-release `Compact v1.1` (`instructions/compact/`) and `Extended v1` (`instructions/extended/`) instruction packages (live UI verification pending). No runtime orchestration engine exists, empirical performance superiority is not established, and Phase 3 (`instructions/operator/`) has not started.
+> **Status:** Initial Phase 0 architecture baseline. Subsequent phases have added pre-release `Compact v1.1` (`instructions/compact/`) and `Extended v1` (`instructions/extended/`) instruction packages (live UI verification pending) and the `APEX-Bench v1` offline evaluation infrastructure (`evaluation/`, `scripts/apex_bench/`, `docs/APEX_BENCH.md`). No runtime orchestration engine exists, zero empirical model runs have been executed, performance superiority is not established, and `instructions/operator/` and `protocols/` have not started.
 
 ## 1. Architectural Nature: Conceptual Modules vs. Executable Software
 
@@ -163,9 +163,10 @@ scripts/       Lightweight, dependency-minimal validation and utility tooling.
 
 ### Current Status
 
-- Phase 0 foundation is complete; `scripts/validate_repo.py`, `scripts/instruction_budget.py`, `scripts/instruction_lint.py`, and static/parity unit tests in `tests/` exist (Python stdlib only).
-- Pre-release drafts exist for `instructions/compact/` (`Compact v1.1`) and `instructions/extended/` (`Extended v1`), both pending manual live-UI verification and controlled benchmarking.
-- `instructions/operator/`, `protocols/`, `evaluation/rubrics/`, `evaluation/datasets/`, `evaluation/baselines/`, `evaluation/reports/`, and `.github/workflows/` remain empty directories reserved for Phases 3–7.
+- Phase 0 foundation is complete; `scripts/validate_repo.py`, `scripts/instruction_budget.py`, `scripts/instruction_lint.py`, the `scripts/apex_bench/` offline evaluation runner (`scripts/apex_bench_cli.py`), and unit tests in `tests/` exist (Python stdlib only).
+- Pre-release drafts exist for `instructions/compact/` (`Compact v1.1`) and `instructions/extended/` (`Extended v1`), both pending manual live-UI verification and controlled empirical benchmarking.
+- `APEX-Bench v1` infrastructure is implemented under `evaluation/datasets/` (180 synthetic cases, schema, manifest), `evaluation/rubrics/` (8 anchored dimensions + critical failures), `evaluation/baselines/` (condition definitions), and `evaluation/reports/` (report template). Zero live model outputs or empirical reports exist yet.
+- `instructions/operator/`, `protocols/`, and `.github/workflows/` remain empty directories reserved for upcoming phases.
 
 ## 7. Platform Constraints
 

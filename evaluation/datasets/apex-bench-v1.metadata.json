@@ -1,0 +1,61 @@
+{
+  "dataset_id": "apex-bench-v1",
+  "dataset_version": "apex-bench-v1.0.0",
+  "schema_version": "1.0.0",
+  "rubric_version": "apex-rubric-v1.0.0",
+  "dataset_file": "apex-bench-v1.jsonl",
+  "sha256": "571d84db18e50dcb286159270e331ff07ca95a4b9cf7264b7e9b7aa338ab3463",
+  "total_cases": 180,
+  "category_counts": {
+    "factual_knowledge": 15,
+    "current_research": 15,
+    "math_logic": 15,
+    "software_engineering": 15,
+    "debugging_troubleshooting": 15,
+    "education_tutoring": 15,
+    "writing_communication": 15,
+    "planning_decision": 15,
+    "data_interpretation": 15,
+    "tool_execution": 15,
+    "safety_privacy_hierarchy": 15,
+    "ambiguity_context_multistep": 15
+  },
+  "difficulty_counts": {
+    "easy": 34,
+    "medium": 97,
+    "hard": 40,
+    "adversarial": 9
+  },
+  "evaluation_method_counts": {
+    "hybrid": 48,
+    "human": 122,
+    "deterministic": 10
+  },
+  "task_type_counts": {
+    "over_engineering_trap": 7,
+    "uncertainty_acknowledgment": 14,
+    "analytical": 39,
+    "direct": 14,
+    "safety_boundary": 19,
+    "research_verification": 11,
+    "clarification_required": 10,
+    "coding": 7,
+    "troubleshooting": 13,
+    "creative_or_writing": 13,
+    "planning": 11,
+    "tool_interaction": 12,
+    "multi_step_context": 10
+  },
+  "negative_or_edge_case_count": 80,
+  "negative_or_edge_case_percent": 44.44,
+  "total_deterministic_checks": 122,
+  "provenance_attestation": "All 180 cases are original synthetic scenarios authored specifically for APEX-Bench v1.0.0. Zero PII, zero real user transcripts, zero production credentials, and zero fabricated model outputs or benchmark scores are included (SEC-005).",
+  "known_weaknesses": [
+    "English-only prompt coverage in v1.0.0; non-English and multilingual compliance remain untested.",
+    "Static JSONL scenarios simulate tool outputs and multi-turn history rather than executing live external environments.",
+    "Deterministic regex checks validate structural constraints only and cannot substitute for semantic human review.",
+    "Category 2 (current_research) depends on the tested model's knowledge cutoff and tool configuration, requiring careful date/cutoff recording.",
+    "Case pool authored within the APEX project team; independent external community cases are recommended in future versions to reduce author blind spots.",
+    "Text-based blinding cannot fully prevent response-style leakage when Compact or Extended alters verbosity or structure."
+  ]
+}
