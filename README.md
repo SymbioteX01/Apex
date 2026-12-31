@@ -38,13 +38,34 @@
 
 ---
 
-## Mission
+## 🎯 Mission
 
-APEX (**Adaptive Performance & Expert Intelligence**) is an open-source instruction-engineering project designed to improve how AI assistants understand requests, use context, approach problems, evaluate response quality, communicate, and execute tasks.
+**APEX** (**Adaptive Performance & Expert Intelligence**) is an open-source instruction-engineering framework designed to improve how AI assistants understand requests, use context, reason systematically, ground claims in evidence, verify quality, communicate clearly, and execute tool-assisted tasks safely.
 
-APEX is **not** a new AI model, chatbot application, backend service, or machine-learning training project. It focuses on modular, bounded, testable natural-language instructions paired with reproducible evaluation artifacts and transparent documentation of platform limits.
+> APEX is **not** a new AI model, chatbot application, backend service, or machine-learning training project. It treats natural-language instructions like engineered software artifacts — modular, character-budgeted, version-controlled, lint-checked, and empirically testable against explicit baselines.
 
-See [docs/VISION.md](docs/VISION.md) for product objectives, intended users, and explicit scope boundaries.
+### ✨ Why APEX Differs from Ordinary Prompt Lists
+
+| Aspect | Ordinary Prompt Collections | APEX |
+| --- | --- | --- |
+| 🧩 **Structure** | Flat lists of disconnected tips | Unified 10-module conceptual architecture across core packages and planned protocols |
+| ⚖️ **Effort Scaling** | Rigid rules ("always think in 10 steps") | Adaptive effort: concise on simple asks, rigorous on complex/high-stakes tasks |
+| 📏 **Platform Fit** | Ignores tier limits & encoding quirks | Dual-metric code-point + UTF-16 budget checks for Compact (`1,500`) & Extended (`5,000`) |
+| 🔬 **Evidence Posture** | Anecdotal claims ("10× smarter") | Empirical humility: zero superiority claims until controlled paired runs support them |
+| 🛡️ **Safety & Limits** | Prompt hacks, fake self-scores (`10/10`) | Respects host hierarchy, treats external text as untrusted data, discloses hard limits |
+| 📦 **Governance** | Unversioned blog snippets | Apache 2.0, `41` traceable requirements, stdlib-only offline validator, Keep a Changelog |
+
+### 🧭 Core Engineering Principles
+
+Governed by `DP-01`–`DP-10` in [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md), resolved in strict precedence order:
+
+1. 🛡️ **Safety & Instruction Hierarchy** (`DP-07`) — platform safety, system prompts, and untrusted-content isolation come first.
+2. 🔍 **Truthfulness & Tool Integrity** (`DP-01`, `DP-02`, `DP-05`, `DP-06`) — accuracy before fluency, evidence before assertion, honest uncertainty, and verified action reporting.
+3. 🔒 **Context Relevance & Privacy** (`DP-04`) — minimum necessary context, zero fabricated history, no unneeded sensitive data.
+4. 🎯 **Task-Specific Quality** (`DP-08`) — evaluate against concrete task criteria, never arbitrary self-scores.
+5. ⚡ **Adaptive Effort, Brevity & Portability** (`DP-03`, `DP-09`, `DP-10`) — earn every character and stay vendor-neutral.
+
+See [docs/VISION.md](docs/VISION.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for product objectives, intended users, and explicit non-guarantees.
 
 ## Key Capabilities
 
