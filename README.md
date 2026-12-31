@@ -189,7 +189,8 @@ APEX/
 │   ├── DESIGN_PRINCIPLES.md   # Ten engineering principles (implemented)
 │   ├── LIMITATIONS.md         # Structural and empirical limitations (implemented)
 │   ├── REQUIREMENTS.md        # Traceable FR/NFR/REL/SEC/TEST specifications (implemented)
-│   └── APEX_BENCH.md          # APEX-Bench v1 specification and CLI guide (implemented)
+│   ├── APEX_BENCH.md          # APEX-Bench v1 specification and CLI guide (implemented)
+│   └── assets/                # Custom SVG logo, banner, badges, diagrams & charts
 ├── instructions/
 │   ├── compact/               # Phase 1 pre-release: Compact v1.1 (pending AC-07 UI log)
 │   ├── extended/              # Phase 2 pre-release: Extended v1 (pending EX-AC-08 UI log)
@@ -213,33 +214,37 @@ APEX/
 
 > **Note:** Empty directories listed above contain no placeholder files by design; they will be populated in their respective phases. Standard Git does not track empty directories until files are added.
 
-## Development Status
+## 📈 Development Status
 
 | Area | Status | Details |
 | --- | --- | --- |
-| Foundation docs & governance | Implemented (Phase 0) | Vision, architecture, design principles, requirements, limitations, roadmap, license, and governance files exist. |
-| Repository validator & lint tooling | Implemented (Phases 0–2) | `scripts/validate_repo.py`, `scripts/instruction_budget.py`, and `scripts/instruction_lint.py` (Python stdlib only). |
-| Compact v1.1 package | Pre-release draft | `instructions/compact/apex-compact.txt` (1,481 chars, Free/Go); pending formal `AC-07` UI log & Phase 5–6 eval. |
-| Extended v1 package | Pre-release draft | `instructions/extended/apex-extended.txt` (4,270 chars, Plus/Pro/Enterprise/Business/Education); pending `EX-AC-08` UI log & Phase 5–6 eval. |
-| Operator instructions & 10 protocols | Planned | Not yet authored (Phases 3–4). |
-| APEX-Bench v1 infrastructure | Implemented (offline) | 180 synthetic cases, 8-dim rubric, blinding, deterministic checks, stats & CLI (`scripts/apex_bench/`); **no live model runs yet**. |
-| Empirical evaluations & reports | Planned | Zero controlled benchmarks executed (Phase 6). |
-| Automated CI workflows | Planned | Not yet configured (Phase 7). |
+| 🏛️ Foundation docs & governance | ✅ Implemented (Phase 0) | Vision, architecture, design principles, requirements, limitations, roadmap, Apache 2.0, policies. |
+| 🛠️ Validator, budget & lint tooling | ✅ Implemented (Phases 0–2) | `scripts/validate_repo.py`, `scripts/instruction_budget.py`, `scripts/instruction_lint.py` (stdlib only). |
+| ⚡ Compact v1.1 package | 🟡 Pre-release draft | `instructions/compact/apex-compact.txt` (`1,481` LF, Free/Go); pending `AC-07` UI log & eval. |
+| 🧠 Extended v1 package | 🟡 Pre-release draft | `instructions/extended/apex-extended.txt` (`4,270` LF, Plus/Pro/Ent/Biz/Edu); pending `EX-AC-08` UI log & eval. |
+| 📊 APEX-Bench v1 infrastructure | ✅ Implemented (offline) | `180` synthetic cases, 8-dim rubric, blinding, deterministic checks, stats & CLI; **0 live runs yet**. |
+| 🤖 Operator & 10 protocols | ⏳ Planned | Not yet authored (Phases 3–4). |
+| 🔬 Empirical evaluations & reports | ⏳ Planned | Zero controlled benchmarks executed yet (Phase 6). |
+| 🚀 Automated CI workflows | ⏳ Planned | Not yet configured (Phase 7). |
 
-## Roadmap Summary
+## 🗺️ Roadmap
+
+<p align="center">
+  <img src="docs/assets/apex-roadmap.svg" alt="APEX Eight-Phase Development Roadmap" width="100%" />
+</p>
 
 APEX follows an eight-phase plan (Phase 0 through Phase 7). See [ROADMAP.md](ROADMAP.md) for deliverables, dependencies, and exit criteria.
 
 | Phase | Title | Status |
-| --- | --- | --- |
-| **Phase 0** | Foundation | Completed |
-| **Phase 1** | Compact ChatGPT Custom Instructions | Pre-release draft (`Compact v1.1`, pending `AC-07`) |
-| **Phase 2** | Extended ChatGPT Custom Instructions | Pre-release draft (`Extended v1`, pending `EX-AC-08`) |
-| **Phase 3** | Operator-Specific Instruction Package | Planned |
-| **Phase 4** | Ten Specialized Intelligence Protocols | Planned |
-| **Phase 5** | Evaluation & Benchmarking Framework | Core infrastructure implemented early (`APEX-Bench v1`); empirical runs pending |
-| **Phase 6** | Empirical Testing, Calibration & Refinement | Planned |
-| **Phase 7** | Release Readiness & Open-Source Packaging | Planned |
+| :---: | --- | --- |
+| **Phase 0** | Foundation | ✅ Completed |
+| **Phase 1** | Compact ChatGPT Custom Instructions | 🟡 Pre-release draft (`Compact v1.1`, pending `AC-07`) |
+| **Phase 2** | Extended ChatGPT Custom Instructions | 🟡 Pre-release draft (`Extended v1`, pending `EX-AC-08`) |
+| **Phase 3** | Operator-Specific Instruction Package | ⏳ Planned |
+| **Phase 4** | Ten Specialized Intelligence Protocols | ⏳ Planned |
+| **Phase 5** | Evaluation & Benchmarking Framework | 🟢 Foundation built early (`APEX-Bench v1`); empirical runs pending |
+| **Phase 6** | Empirical Testing, Calibration & Refinement | ⏳ Planned |
+| **Phase 7** | Release Readiness & Open-Source Packaging | ⏳ Planned |
 
 ## Installation
 
