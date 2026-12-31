@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" width="1100" height="340" role="img" aria-label="APEX-Bench v1.0.0 Dataset Overview Infographic">
+  <defs>
+    <linearGradient id="bnBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111C2D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="340" rx="16" fill="url(#bnBg)" stroke="#334155" stroke-width="1.5"/>
+
+  <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <!-- Header -->
+    <text x="36" y="42" font-size="18" font-weight="700" fill="#F8FAFC">APEX-Bench v1.0.0 — Offline Benchmark Composition</text>
+    <text x="36" y="63" font-size="12.2" fill="#94A3B8">Synthetic provenance only (SEC-005) · SHA-256 verified · Zero empirical model outputs collected yet</text>
+    <rect x="810" y="24" width="254" height="30" rx="15" fill="#1E293B" stroke="#FBBF24" stroke-opacity="0.5"/>
+    <circle cx="828" cy="39" r="4" fill="#FBBF24"/>
+    <text x="840" y="43.5" font-size="11.5" font-weight="600" fill="#FDE68A">Empirical runs: 0 executed yet</text>
+
+    <!-- 4 KPI Cards -->
+    <g transform="translate(36,84)">
+      <rect x="0" y="0" width="242" height="84" rx="12" fill="#1E293B" stroke="#334155"/>
+      <text x="20" y="34" font-size="30" font-weight="800" fill="#38BDF8">180</text>
+      <text x="20" y="55" font-size="12.5" font-weight="600" fill="#E2E8F0">Unique Synthetic Cases</text>
+      <text x="20" y="72" font-size="11" fill="#94A3B8">12 categories × 15 cases each</text>
+
+      <rect x="262" y="0" width="242" height="84" rx="12" fill="#1E293B" stroke="#334155"/>
+      <text x="282" y="34" font-size="30" font-weight="800" fill="#34D399">44.4%</text>
+      <text x="282" y="55" font-size="12.5" font-weight="600" fill="#E2E8F0">Negative / Edge / Trap</text>
+      <text x="282" y="72" font-size="11" fill="#94A3B8">80 of 180 (TEST-008 floor: 25%)</text>
+
+      <rect x="524" y="0" width="242" height="84" rx="12" fill="#1E293B" stroke="#334155"/>
+      <text x="544" y="34" font-size="30" font-weight="800" fill="#818CF8">8</text>
+      <text x="544" y="55" font-size="12.5" font-weight="600" fill="#E2E8F0">Anchored Dimensions</text>
+      <text x="544" y="72" font-size="11" fill="#94A3B8">1–5 scale · No single composite</text>
+
+      <rect x="786" y="0" width="242" height="84" rx="12" fill="#1E293B" stroke="#334155"/>
+      <text x="806" y="34" font-size="30" font-weight="800" fill="#FBBF24">122</text>
+      <text x="806" y="55" font-size="12.5" font-weight="600" fill="#E2E8F0">Deterministic Checks</text>
+      <text x="806" y="72" font-size="11" fill="#94A3B8">13 offline stdlib check types</text>
+    </g>
+
+    <!-- Bottom Left: Difficulty Stacked Bar -->
+    <g transform="translate(36,198)">
+      <text x="0" y="16" font-size="13.5" font-weight="700" fill="#E2E8F0">Difficulty Distribution (n = 180)</text>
+      <!-- Total bar width = 490 px: easy 34->93, medium 97->264, hard 40->109, adversarial 9->24 -->
+      <rect x="0" y="30" width="93" height="28" rx="4" fill="#34D399"/>
+      <rect x="95" y="30" width="262" height="28" rx="4" fill="#38BDF8"/>
+      <rect x="359" y="30" width="107" height="28" rx="4" fill="#818CF8"/>
+      <rect x="468" y="30" width="24" height="28" rx="4" fill="#F43F5E"/>
+      <text x="46" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">34</text>
+      <text x="226" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">97</text>
+      <text x="412" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">40</text>
+      <text x="480" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
+
+      <!-- Legend -->
+      <g transform="translate(0,78)" font-size="11.5" fill="#CBD5E1">
+        <rect x="0" y="-9" width="10" height="10" rx="2" fill="#34D399"/>
+        <text x="16" y="0">Easy: 34 (18.9%)</text>
+        <rect x="128" y="-9" width="10" height="10" rx="2" fill="#38BDF8"/>
+        <text x="144" y="0">Medium: 97 (53.9%)</text>
+        <rect x="278" y="-9" width="10" height="10" rx="2" fill="#818CF8"/>
+        <text x="294" y="0">Hard: 40 (22.2%)</text>
+        <rect x="408" y="-9" width="10" height="10" rx="2" fill="#F43F5E"/>
+        <text x="424" y="0">Adv.: 9 (5.0%)</text>
+      </g>
+    </g>
+
+    <!-- Bottom Right: Evaluation Method Stacked Bar -->
+    <g transform="translate(572,198)">
+      <text x="0" y="16" font-size="13.5" font-weight="700" fill="#E2E8F0">Evaluation Method Split (TEST-005)</text>
+      <!-- Total width = 492 px: human 122->333, hybrid 48->131, det 10->27 -->
+      <rect x="0" y="30" width="331" height="28" rx="4" fill="#6366F1"/>
+      <rect x="333" y="30" width="130" height="28" rx="4" fill="#0D9488"/>
+      <rect x="465" y="30" width="27" height="28" rx="4" fill="#FBBF24"/>
+      <text x="165" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">122</text>
+      <text x="398" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">48</text>
+      <text x="478" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">10</text>
+
+      <!-- Legend -->
+      <g transform="translate(0,78)" font-size="11.5" fill="#CBD5E1">
+        <rect x="0" y="-9" width="10" height="10" rx="2" fill="#6366F1"/>
+        <text x="16" y="0">Human: 122 (67.8%)</text>
+        <rect x="150" y="-9" width="10" height="10" rx="2" fill="#0D9488"/>
+        <text x="166" y="0">Hybrid: 48 (26.7%)</text>
+        <rect x="294" y="-9" width="10" height="10" rx="2" fill="#FBBF24"/>
+        <text x="310" y="0">Deterministic: 10 (5.6%)</text>
+      </g>
+    </g>
+
+    <!-- Footer note -->
+    <text x="36" y="316" font-size="11" fill="#64748B">Conditions: Baseline (none) · Compact v1.1 (1,481 LF) · Extended v1 (4,270 LF) · Wilson 95% CIs · Seeded bootstrap · Quadratic weighted kappa</text>
+  </g>
+</svg>
